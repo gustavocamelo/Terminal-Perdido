@@ -1,0 +1,16 @@
+# Dependências e build
+node_modules/
+dist/
+coverage/
+
+# Credenciais e configurações locais (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
