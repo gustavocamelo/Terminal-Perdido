@@ -288,10 +288,11 @@ Os passos 4 e 5 podem ser feitos em paralelo por pessoas diferentes, porque depe
 - **D-ARQ-4. Textos centralizados em `mensagens.js`.** Os testes comparam com `MSG`, então trocar um texto (pendência A8) não quebra os testes.
 - **D-ARQ-5. `help`, `hint` e `unlock` ficam em `game.js`.** `help` precisa conhecer os 9 comandos, e `hint`/`unlock` precisam das fases. Se ficassem em `commands.js`, ele teria que importar `game.js`, que já importa `commands.js` (import circular). Solução: `commands.js` tem só os 6 comandos de terminal, e `game.js` monta `TODOS_COMANDOS = { ...COMANDOS, help, hint, unlock }`. Problema encontrado na própria revisão da IA: a primeira redação desta seção colocava `help` em `commands.js` e se contradizia.
 - **D-ARQ-6. Sem jsdom.** RF14 e RF24 têm a lógica testada no Node (`limpar` e `historico.js`) e as teclas testadas manualmente. Economiza uma dependência e configuração.
-- **D-ARQ-7 (proposta, a confirmar pela equipe).** Depois da vitória, os comandos de terminal continuam funcionando na última fase e `unlock` responde `MSG.vitoria` de novo. O escopo não definiu esse comportamento (A4 só decidiu que não existe "reiniciar").
+- **D-ARQ-7 (proposta pela IA, confirmada pela equipe).** Depois da vitória, os comandos de terminal continuam funcionando na última fase e `unlock` responde `MSG.vitoria` de novo. O escopo não definiu esse comportamento (A4 só decidiu que não existe "reiniciar").
 
 ## Histórico de mudanças
 
 | Versão | Data | Mudança | Registro |
 | --- | --- | --- | --- |
 | v1 | 2026-12-15 | Versão inicial gerada pelo Prompt 3 | R03 |
+| v1.1 | 2026-12-15 | Equipe confirma JS básico, campo `limpar` e D-ARQ-7; projeto npm criado com `--save-exact` (Vite 8.4.4, Vitest 5.1.2) e script `test` com `--passWithNoTests` | R03 |

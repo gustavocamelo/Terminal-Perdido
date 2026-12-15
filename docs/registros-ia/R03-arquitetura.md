@@ -51,14 +51,14 @@ Regra: comandos devem ser funções puras do tipo (estado, args) => { saida, nov
 - Verificações feitas pela IA, com evidência:
   - Versões conferidas no npm em vez de escritas de memória: Vite 8.4.4 (MIT), Vitest 5.1.2 (MIT), @xterm/xterm 6.0.0 (MIT), React 19.3.1 (MIT). Node local: 22.23.5.
   - Requisito de Node descoberto pela consulta: o Vitest 5 exige Node ≥ 22.12. Isso precisa ir para o README.
-- Verificação da equipe: [preencher — conferir o cruzamento RF → módulo, rodar `node -v` nas máquinas de todos]
+- Verificação da equipe: a equipe respondeu "OK" às 3 confirmações pedidas pela IA (abaixo). [preencher — conferir o cruzamento RF → módulo, rodar `node -v` nas máquinas de todos]
 
 ## Problemas encontrados / decisão
 
 - **Contradição encontrada na revisão:** a primeira redação colocava `help` em `commands.js`, mas `help` precisa listar `hint` e `unlock`, que ficam em `game.js`. Isso criaria um import circular, e o texto da seção chegou a se contradizer. Corrigido antes do commit: `help`, `hint` e `unlock` foram para `game.js` (D-ARQ-5).
-- A regra do prompt dizia `{ saida, novoEstado }`; a IA acrescentou `limpar` ao `Resultado` para tornar o `clear` (RF14) testável sem navegador. A equipe aceita? [preencher]
-- **Suposição:** linguagem da equipe = "JavaScript básico". [a equipe deve confirmar]
-- **Proposta não decidida:** comportamento depois da vitória (D-ARQ-7). [a equipe deve confirmar]
+- A regra do prompt dizia `{ saida, novoEstado }`; a IA acrescentou `limpar` ao `Resultado` para tornar o `clear` (RF14) testável sem navegador. A equipe aceitou.
+- **Suposição:** linguagem da equipe = "JavaScript básico". Confirmada pela equipe.
+- **Proposta não decidida:** comportamento depois da vitória (D-ARQ-7). Confirmada pela equipe.
 
 ## Prompt revisado (se houve)
 
@@ -67,3 +67,4 @@ Não houve.
 ## Novo resultado e evidência
 
 - Arquivo: PROJETO.md (v1), commit desta etapa.
+- Preparação do projeto (feita pela IA a pedido da equipe): `package.json` com Vite 8.4.4 e Vitest 5.1.2 em versões exatas; `npm install` sem vulnerabilidades; `npm test` roda e sai com código 0 (ainda sem testes). Não foi usado `npm create vite`, porque o template traria arquivos de exemplo que não estão no PROJETO.md.

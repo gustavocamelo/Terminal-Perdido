@@ -1,0 +1,21 @@
+{
+  "name": "terminal-perdido",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Jogo escape room no navegador que simula um terminal Linux (T3 - Aplicações de IA Generativa, UFSCar)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}
