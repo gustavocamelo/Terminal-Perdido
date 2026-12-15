@@ -50,7 +50,7 @@ A IA apontou que [N] e [X] não foram preenchidos e acrescentou uma 8ª pergunta
 
 - Avaliação crítica: as respostas da entrevista foram SUGERIDAS pela IA e aceitas pela equipe, então a entrevista não captou preferências próprias da equipe. Justificativa da aceitação: prazo curto. [a equipe deve confirmar ou ajustar]
 - A primeira explicação da IA ficou pouco clara (códigos de opções) e precisou ser refeita.
-- Pontos deixados em aberto pela IA em "Decisões pendentes": [registrar o que a equipe decidiu]
+- Pontos deixados em aberto pela IA em "Decisões pendentes": a IA reformulou as 5 questões em perguntas de sim/não (a primeira versão também não ficou clara para a equipe). A equipe respondeu "sim" para todas (D1 a D5 no escopo), seguindo a recomendação da IA.
 - O que a equipe mudou à mão: [preencher]
 
 ## Prompt revisado (se houve)

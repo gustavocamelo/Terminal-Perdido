@@ -45,6 +45,7 @@ Os nomes exatos de arquivos, os textos e as senhas serão definidos na Etapa 4 (
 - Comandos: `ls`, `ls -a`, `cd` (incluindo `cd ..` e caminhos relativos/absolutos), `pwd`, `cat`, `grep <palavra> <arquivo>`, `help`, `clear`.
 - Comandos do jogo: `hint` (uma dica fixa por fase) e `unlock <senha>`.
 - Comandos aceitos em maiúsculas ou minúsculas.
+- Histórico de comandos com as setas ↑/↓.
 - Mensagens de erro no estilo Linux (ex.: `cat: x.txt: arquivo não encontrado`).
 - 3 fases e tela de vitória.
 - Senhas fixas, sem limite de tentativas.
@@ -85,10 +86,14 @@ hint                          → mostra a dica da fase 3
 unlock <senha-final>          → tela de vitória
 ```
 
-## 8. Decisões pendentes
+## 8. Decisões tomadas pela equipe (antes pendentes)
 
-- **Senha:** a comparação diferencia maiúsculas de minúsculas? Ignora espaços no começo e no fim?
-- **Histórico com as setas ↑/↓:** entra na V1? Recomendação: sim, é simples e melhora muito a experiência.
-- **`grep`:** procura só em um arquivo ou também numa pasta inteira? Diferencia maiúsculas?
-- **Tela de vitória:** só uma mensagem no terminal ou uma tela diferente?
-- **Mensagens:** confirmar se todas ficam em português.
+| # | Questão | Decisão |
+| --- | --- | --- |
+| D1 | A senha diferencia maiúsculas de minúsculas? | Não: `unlock CAPIVARA` vale o mesmo que `unlock capivara`. Espaços no começo e no fim são ignorados. |
+| D2 | Histórico de comandos com as setas ↑/↓ entra na V1? | Sim. |
+| D3 | Como funciona o `grep`? | Procura em um único arquivo e não diferencia maiúsculas: `grep senha` também acha `SENHA`. |
+| D4 | Como é a vitória? | Uma mensagem de parabéns no próprio terminal, sem tela separada. |
+| D5 | Idioma das mensagens? | Tudo em português. |
+
+Não há decisões pendentes para a V1.
