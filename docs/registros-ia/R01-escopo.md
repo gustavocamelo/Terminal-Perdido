@@ -55,9 +55,31 @@ A IA apontou que [N] e [X] não foram preenchidos e acrescentou uma 8ª pergunta
 
 ## Prompt revisado (se houve)
 
-Não houve revisão do prompt inicial. Houve um pedido de esclarecimento ("qq vc ta falando, entendi nada"), registrado acima.
+Depois que o escopo já tinha sido gerado com "pode seguir", a equipe enviou o segundo prompt formal da Etapa 1:
+
+```text
+Com base nas nossas respostas, escreva o documento de escopo em Markdown, com exatamente estas seções:
+1. Problema ou necessidade (2 a 4 frases)
+2. Público-alvo e cenário de uso (inclua uma tarefa típica de um jogador, passo a passo)
+3. Objetivo da aplicação
+4. História e fases (para cada fase: objetivo, comandos ensinados e pista principal)
+5. Escopo da V1 (lista do que ENTRA)
+6. Fora do escopo (lista do que NÃO entra, com o motivo)
+7. Demonstração-alvo: a sequência exata de comandos que, digitada na apresentação, prova que a V1 funciona
+8. Decisões pendentes
+Não invente nada que não tenhamos decidido: o que faltar, coloque em "Decisões pendentes".
+```
 
 ## Novo resultado e evidência
 
-- Arquivo: docs/01-escopo.md
+A IA conferiu o arquivo existente contra a regra "não invente nada que não tenhamos decidido" e encontrou falhas na PRÓPRIA versão anterior:
+
+- Detalhes das fases (arquivo oculto, log, fragmentos), problema/público e nomes de arquivos da demo tinham sido inventados pela IA sem decisão da equipe → marcados como "(proposta da IA)" e movidos para Decisões pendentes (P1 a P4).
+- A demo dizia "tela de vitória", contradizendo a decisão D4 (mensagem no terminal) → corrigido.
+- D1 incluía "ignorar espaços", que a equipe não tinha decidido → virou a pendência P4.
+- A seção 8 tinha sido renomeada para "Decisões tomadas", fugindo do formato pedido → voltou a ser "Decisões pendentes".
+
+Lição registrada: sem a restrição explícita de não inventar, a IA preencheu lacunas por conta própria; com ela, as suposições ficaram visíveis.
+
+- Arquivo: docs/01-escopo.md (commit desta revisão)
 - Print da conversa: docs/evidencias/ [adicionar]

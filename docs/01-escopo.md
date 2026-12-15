@@ -1,6 +1,6 @@
 # Terminal Perdido: documento de escopo (V1)
 
-Etapa 1 do T3. Gerado com apoio de IA a partir da entrevista guiada (registro R01) e revisado pela equipe.
+Etapa 1 do T3. Gerado com apoio de IA a partir da entrevista guiada (registro R01). Precisa da revisão da equipe: itens marcados como *(proposta da IA)* não foram decididos pela equipe e estão listados na seção 8.
 
 ## 1. Problema ou necessidade
 
@@ -27,6 +27,8 @@ Muitos calouros de computação nunca usaram um terminal e têm medo de "quebrar
 Permitir que o jogador aprenda e pratique 8 comandos básicos de terminal (`ls`, `ls -a`, `cd`, `pwd`, `cat`, `grep`, `help`, `clear`) resolvendo um mistério em 3 fases, num sistema de arquivos fictício, sem nenhum risco ao computador real.
 
 ## 4. História e fases
+
+*(proposta da IA: a equipe escolheu "servidor antigo da universidade" e "3 fases"; os detalhes de cada fase abaixo ainda precisam ser confirmados)*
 
 **Ambientação:** o jogador é um estagiário que ficou preso num servidor antigo e fictício da universidade, que será desligado à meia-noite. Para salvar os dados e sair, precisa descobrir a senha de root, que o antigo administrador deixou espalhada pelo sistema.
 
@@ -65,7 +67,7 @@ Os nomes exatos de arquivos, os textos e as senhas serão definidos na Etapa 4 (
 
 ## 7. Demonstração-alvo
 
-Sequência a digitar na apresentação (os nomes de arquivos e as senhas reais entram depois da Etapa 4):
+*(proposta da IA)* Sequência a digitar na apresentação. Os nomes de arquivos e pastas abaixo são apenas EXEMPLOS: os reais, e as senhas, serão definidos na Etapa 4 (`src/levels.js`).
 
 ```text
 help                          → lista os comandos (prova o help)
@@ -83,17 +85,26 @@ grep <palavra> /var/log/sistema.log → encontra a senha da fase 2
 unlock <senha-fase-2>         → passa para a fase 3
 hint                          → mostra a dica da fase 3
 (...) comandos para achar os 3 fragmentos
-unlock <senha-final>          → tela de vitória
+unlock <senha-final>          → mensagem de vitória no terminal
 ```
 
-## 8. Decisões tomadas pela equipe (antes pendentes)
+## 8. Decisões pendentes
+
+**Ainda pendentes (precisam de resposta da equipe):**
+
+- P1. Confirmar a mecânica de cada fase da seção 4 (proposta da IA).
+- P2. Nomes de arquivos, textos das pistas e senhas de cada fase (previsto para a Etapa 4).
+- P3. Confirmar o problema (seção 1) e o público "calouros" (seção 2), que foram redigidos pela IA a partir da escolha "diversão + ensino".
+- P4. Na senha, ignorar espaços no começo e no fim (a equipe decidiu só sobre maiúsculas; os espaços foram sugestão da IA).
+
+**Já decididas pela equipe:**
+
 
 | # | Questão | Decisão |
 | --- | --- | --- |
-| D1 | A senha diferencia maiúsculas de minúsculas? | Não: `unlock CAPIVARA` vale o mesmo que `unlock capivara`. Espaços no começo e no fim são ignorados. |
+| D1 | A senha diferencia maiúsculas de minúsculas? | Não: `unlock CAPIVARA` vale o mesmo que `unlock capivara`. (Espaços: ver P4.) |
 | D2 | Histórico de comandos com as setas ↑/↓ entra na V1? | Sim. |
 | D3 | Como funciona o `grep`? | Procura em um único arquivo e não diferencia maiúsculas: `grep senha` também acha `SENHA`. |
 | D4 | Como é a vitória? | Uma mensagem de parabéns no próprio terminal, sem tela separada. |
 | D5 | Idioma das mensagens? | Tudo em português. |
 
-Não há decisões pendentes para a V1.
