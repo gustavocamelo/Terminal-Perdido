@@ -20,7 +20,7 @@ Muitos calouros de computação nunca usaram um terminal e têm medo de "quebrar
 4. Navega com `cd` até a pasta indicada e lê outros arquivos até achar a senha da fase.
 5. Digita `unlock <senha>`: se acertar, passa para a próxima fase; se errar, recebe uma mensagem e tenta de novo.
 6. Se travar, digita `hint` para receber a dica da fase.
-7. Ao destravar a fase 3, vê a tela de vitória.
+7. Ao destravar a fase 3, vê a mensagem de vitória no terminal.
 
 ## 3. Objetivo da aplicação
 
@@ -49,7 +49,7 @@ Os nomes exatos de arquivos, os textos e as senhas serão definidos na Etapa 4 (
 - Comandos aceitos em maiúsculas ou minúsculas.
 - Histórico de comandos com as setas ↑/↓.
 - Mensagens de erro no estilo Linux (ex.: `cat: x.txt: arquivo não encontrado`).
-- 3 fases e tela de vitória.
+- 3 fases e mensagem de vitória no terminal.
 - Senhas fixas, sem limite de tentativas.
 - Testes automatizados da lógica do jogo.
 

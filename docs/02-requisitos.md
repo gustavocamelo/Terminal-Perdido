@@ -1,6 +1,6 @@
-# Terminal Perdido: requisitos funcionais (v2)
+# Terminal Perdido: requisitos funcionais (v3)
 
-Etapa 2 do T3. A v1 foi gerada pela IA com o Prompt 2A e criticada pela própria IA com o Prompt 2B, no papel de professor avaliador (registro R02). Linhas marcadas com **(alterado)** ou **(novo)** mudaram da v1 para a v2. Falta a revisão da equipe e a resposta às ambiguidades.
+Etapa 2 do T3. A v1 foi gerada pela IA com o Prompt 2A e criticada pela própria IA com o Prompt 2B, no papel de professor avaliador (registro R02). Linhas marcadas com **(alterado)** ou **(novo)** mudaram da v1 para a v2. Na v3, a equipe respondeu às ambiguidades A1 a A10 (seguindo a recomendação da IA): RF21 e RF24 foram ajustados e RF25 a RF29 foram acrescentados. **A partir da v3, os IDs estão congelados.**
 
 ## Crítica da v1 (Prompt 2B)
 
@@ -51,7 +51,7 @@ Os nomes reais de arquivos e senhas só serão definidos na Etapa 4 (pendência 
             └── parte.txt    "fragmento: 42"
 ```
 
-**FT2** (última fase; diretório inicial `/home/admin`; senha `tatu`; dica `Leia o fim.`): só tem o arquivo `/home/admin/fim.txt` com o texto `Quase lá.`
+**FT2** (última fase; diretório inicial `/home/admin`; abertura `Fase 2: a sala do admin.`; senha `tatu`; dica `Leia o fim.`): só tem o arquivo `/home/admin/fim.txt` com o texto `Quase lá.`
 
 ## Requisitos
 
@@ -77,15 +77,20 @@ Os nomes reais de arquivos e senhas só serão definidos na Etapa 4 (pendência 
 | RF18 (alterado: era RF19) | Quando o jogador aperta Enter com a entrada vazia ou só com espaços, o sistema deve apenas mostrar um novo prompt, sem mensagem de erro. | Estado: qualquer. `""` e `"   "` → saída vazia; o estado não muda. |
 | RF19 (alterado: era RF20) | Quando o jogador digita `hint`, o sistema deve exibir a dica fixa da fase atual. | Estado: FT1. `hint` → `Leia o LEIA-ME.` |
 | RF20 (alterado: dividido do antigo RF21) | Quando o jogador digita `unlock <senha>`, o sistema deve comparar a senha sem diferenciar maiúsculas e ignorando espaços nas pontas (D1, D8). | Estado: FT1. `unlock CapiVara` → aceita. Em um jogo novo, `unlock    capivara   ` → aceita. Em um jogo novo, `unlock capi vara` → recusa (RF22). |
-| RF21 (alterado: dividido do antigo RF21) | Quando a senha correta é digitada numa fase que não é a última, o sistema deve exibir `Senha correta! Indo para a fase <n>.` e carregar a próxima fase, com seu sistema de arquivos, diretório inicial e dica. | Estado: FT1 → FT2, em `/home/estagiario/docs`. `unlock capivara` → saída `Senha correta! Indo para a fase 2.`; `pwd` → `/home/admin`; `ls` → `fim.txt`; `hint` → `Leia o fim.`; `cat /home/estagiario/LEIA-ME.txt` → erro de arquivo não encontrado. |
+| RF21 (alterado na v3) | Quando a senha correta é digitada numa fase que não é a última, o sistema deve exibir `Senha correta! Indo para a fase <n>.`, seguido da mensagem de abertura da nova fase (A10), e carregar a próxima fase, com seu sistema de arquivos, diretório inicial e dica. | Estado: FT1 → FT2, em `/home/estagiario/docs`. `unlock capivara` → saída `Senha correta! Indo para a fase 2.` e, na linha seguinte, `Fase 2: a sala do admin.`; `pwd` → `/home/admin`; `ls` → `fim.txt`; `hint` → `Leia o fim.`; `cat /home/estagiario/LEIA-ME.txt` → erro de arquivo não encontrado. |
 | RF22 (alterado) | Quando o jogador digita `unlock` com uma senha errada, o sistema deve exibir `unlock: senha incorreta` e permanecer na mesma fase, sem limite de tentativas. | Estado: FT1. `unlock tatu` 10 vezes → 10 vezes `unlock: senha incorreta`; o jogo continua na FT1; em seguida, `unlock capivara` funciona. |
 | RF23 (alterado) | Quando a senha correta da última fase é digitada, o sistema deve exibir `Parabéns! Você escapou do servidor.` no próprio terminal (D4). | Estado: FT2 como última fase. `unlock tatu` → saída contém `Parabéns! Você escapou do servidor.` (O que acontece depois: ver A4.) |
-| RF24 (alterado) | Quando o jogador aperta ↑ ou ↓ no campo de entrada, o sistema deve navegar pelos comandos já digitados (D2). | Teste automático da função de histórico, com os comandos `ls` e `pwd`: ↑ → `pwd`; ↑ → `ls`; ↑ de novo → continua `ls`; ↓ → `pwd`; ↓ → campo vazio. Teste manual das teclas no navegador. |
+| RF24 (alterado na v3) | Quando o jogador aperta ↑ ou ↓ no campo de entrada, o sistema deve navegar pelos comandos já digitados, inclusive os que deram erro, mas sem as entradas vazias (D2, A7). | Teste automático da função de histórico, com as entradas `ls`, `""` (vazia) e `pwd`, nessa ordem: ↑ → `pwd`; ↑ → `ls`; ↑ de novo → continua `ls`; ↓ → `pwd`; ↓ → campo vazio. Teste manual das teclas no navegador. |
+| RF25 (novo) | Quando o jogador digita `cd` sem argumento, o sistema deve voltar ao diretório inicial da fase atual (A1). | Estado: FT1, em `/home/admin`. `cd` → `pwd` mostra `/home/estagiario`, sem erro. |
+| RF26 (novo) | Quando o `grep` não encontra nenhuma linha com a palavra, o sistema deve exibir `grep: nenhuma linha encontrada` (A2). | Estado: `/home/estagiario`. `grep tatu docs/log.txt` → saída `grep: nenhuma linha encontrada`. |
+| RF27 (novo) | Quando o jogador digita `ls <caminho>` ou `ls -a <caminho>` com um diretório existente, o sistema deve listar esse diretório sem mudar o diretório atual (A6). | Estado: `/home/estagiario`. `ls docs` → `log.txt`. `ls -a /home/admin` → `.backup/` e `bilhete.txt`. `ls nada` → `ls: nada: diretório não encontrado`. `pwd` continua `/home/estagiario`. |
+| RF28 (novo) | Quando o jogador digita um nome de arquivo ou pasta com maiúsculas e minúsculas diferentes das reais, o sistema deve encontrá-lo mesmo assim (A3). | Estado: `/home/estagiario`. `cat leia-me.txt` → `Bem-vindo ao servidor.` `cd DOCS` → `pwd` mostra `/home/estagiario/docs`, com o nome real. |
+| RF29 (novo) | Quando um comando recebe argumentos a mais do que usa, o sistema deve ignorar os extras (A5). | Estado: `/home/estagiario`. `pwd abc` → `/home/estagiario`. `cat LEIA-ME.txt outro.txt` → `Bem-vindo ao servidor.` |
 
 ## Prioridade para o prazo (3 dias)
 
 - **Obrigatórios (sem eles, a demonstração não funciona):** RF01, RF03 a RF11, RF15, RF19 a RF23.
-- **Importantes, mas simples:** RF02, RF12, RF13, RF14, RF16, RF17 e RF18.
+- **Importantes, mas simples:** RF02, RF12, RF13, RF14, RF16, RF17, RF18 e RF25 a RF29.
 - **Primeiro a cortar se faltar tempo:** RF24 (histórico com setas).
 
 ## Excluídos do escopo
@@ -98,16 +103,21 @@ Não foram criados requisitos para estes itens, conforme a seção 6 do escopo:
 - Versão para celular: foco em desktop.
 - Senhas aleatórias, limite de tentativas, placar e tempo: não essenciais para a V1.
 - Autocompletar com Tab: fica para uma V2.
+- Comando para reiniciar o jogo (A4): para jogar de novo, basta recarregar a página.
 
-## Ambiguidades encontradas
+## Ambiguidades e decisões da equipe
 
-- **A1.** O que `cd` sem argumento deve fazer? No Linux, volta para a pasta inicial. Opções: voltar ao diretório inicial da fase, ou mostrar a mensagem de uso.
-- **A2.** O que `grep` deve mostrar quando nenhuma linha contém a palavra? No Linux não aparece nada; para iniciantes, uma mensagem como `grep: nenhuma linha encontrada` pode ser mais clara.
-- **A3.** Nomes de ARQUIVOS e pastas diferenciam maiúsculas? Por exemplo, `cat leia-me.txt` deve abrir `LEIA-ME.txt`? O RF16 só cobre o nome do comando.
-- **A4.** Depois da vitória, o jogo continua aceitando comandos? Existe um jeito de recomeçar sem recarregar a página?
-- **A5.** O que fazer com argumentos a mais? Por exemplo, `pwd abc` ou `cat a.txt b.txt`: ignorar os extras ou mostrar erro?
-- **A6.** `ls` e `ls -a` aceitam um caminho, como `ls docs`? O escopo não diz.
-- **A7.** Entrada vazia, comandos com erro e o próprio `clear` entram no histórico das setas?
-- **A8.** Os textos exatos das mensagens (erros, uso, abertura, acerto, vitória) e o formato do prompt foram propostos pela IA. A equipe aprova?
-- **A9.** Inconsistência no escopo: o passo 7 da tarefa típica (seção 2) e a seção 5 falam em "tela de vitória", mas a decisão D4 diz que a vitória é só uma mensagem no terminal. O escopo precisa ser corrigido.
-- **A10 (novo).** Ao passar de fase, deve aparecer também uma mensagem de abertura da nova fase (como no RF01), ou só a mensagem de acerto?
+A equipe seguiu a recomendação da IA em todas as respostas.
+
+| # | Ambiguidade | Decisão | Onde entrou |
+| --- | --- | --- | --- |
+| A1 | O que faz `cd` sem argumento? | Volta ao diretório inicial da fase. | RF25 |
+| A2 | `grep` sem nenhuma linha encontrada mostra o quê? | `grep: nenhuma linha encontrada`. | RF26 |
+| A3 | Nomes de arquivos e pastas diferenciam maiúsculas? | Não. | RF28 |
+| A4 | Existe comando para reiniciar depois da vitória? | Não; recarregar a página reinicia. | Excluídos do escopo |
+| A5 | O que fazer com argumentos a mais? | Ignorar. | RF29 |
+| A6 | `ls` aceita um caminho? | Sim. | RF27 |
+| A7 | O que entra no histórico das setas? | Todos os comandos, menos as entradas vazias. | RF24 |
+| A8 | Os textos exatos das mensagens e o formato do prompt estão aprovados? | **Pendente:** a equipe ainda vai revisar os textos. | — |
+| A9 | "Tela de vitória" no escopo contradiz D4. | Escopo corrigido para "mensagem de vitória no terminal". | docs/01-escopo.md |
+| A10 | Ao passar de fase, aparece a abertura da nova fase? | Sim. | RF21 |

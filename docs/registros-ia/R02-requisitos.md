@@ -73,7 +73,11 @@ A autocrítica encontrou problemas reais na v1 (detalhes no topo de `docs/02-req
 - Prazo: em vez de cortar, a IA propôs prioridades; RF24 (setas) é o primeiro a sair.
 - Resultado: v2 com 24 RFs, 21 marcados como alterados, e uma nova ambiguidade (A10).
 
-Avaliação da equipe: [preencher — quais críticas a equipe aceitou ou rejeitou, e as respostas para A1 a A10]
+Avaliação da equipe: [preencher — a equipe concorda com as críticas?]
+
+Resposta às ambiguidades (v3): a IA transformou A1 a A10 em 8 perguntas de sim/não com uma recomendação. A equipe respondeu "Siga sua sugestao", e as decisões viraram RF25 a RF29 e ajustes em RF21 e RF24. A9 foi corrigida no escopo. A8 (textos das mensagens) continua pendente de revisão humana.
+
+Ponto para a discussão crítica: nas Etapas 1 e 2, a equipe aceitou todas as recomendações da IA para cumprir o prazo. Isso acelerou o trabalho, mas significa que várias decisões de design vieram da IA. [a equipe deve comentar se concorda com essa avaliação]
 
 Ponto crítico para o relatório: a v1, embora parecesse completa, não cobria comportamentos que a própria demonstração usa. O encadeamento gerar → criticar mostrou o valor de pedir uma avaliação explícita em vez de aceitar a primeira resposta.
 
