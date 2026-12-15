@@ -51,8 +51,30 @@ O critério de aceitação deve ser concreto o bastante para virar um teste auto
 
 ## Prompt revisado (se houve)
 
-[colar o Prompt 2B quando for enviado]
+Prompt 2B, enviado na mesma conversa (encadeamento de prompts + troca de papel para avaliador):
+
+```text
+Agora troque de papel: você é o professor que vai avaliar estes requisitos e procura falhas.
+Revise a tabela que você gerou e aponte, em uma lista numerada:
+1) requisitos ambíguos ou não testáveis (e como reescrevê-los);
+2) requisitos duplicados ou que deveriam ser divididos;
+3) comportamentos do escopo que ficaram sem RF;
+4) requisitos grandes demais para o prazo de 3 dias.
+Depois, entregue a tabela final corrigida. Marque com (alterado) cada linha que mudou.
+```
 
 ## Novo resultado e evidência
 
-[preencher após o 2B]
+A autocrítica encontrou problemas reais na v1 (detalhes no topo de `docs/02-requisitos.md`):
+
+- 6 critérios vagos ou não testáveis (abertura, help, ordem do ls, grep, clear/setas dependentes da tela, mensagens de acerto/vitória sem texto exato).
+- 1 duplicação (antigos RF07 e RF08 juntados) e 1 requisito com duas responsabilidades (antigo RF21 dividido).
+- 4 comportamentos que a demonstração do escopo usa e que estavam sem RF: `cat` de arquivo oculto, `cat`/`grep` com caminho, `cd` para pasta oculta, sumiço dos arquivos da fase anterior.
+- Prazo: em vez de cortar, a IA propôs prioridades; RF24 (setas) é o primeiro a sair.
+- Resultado: v2 com 24 RFs, 21 marcados como alterados, e uma nova ambiguidade (A10).
+
+Avaliação da equipe: [preencher — quais críticas a equipe aceitou ou rejeitou, e as respostas para A1 a A10]
+
+Ponto crítico para o relatório: a v1, embora parecesse completa, não cobria comportamentos que a própria demonstração usa. O encadeamento gerar → criticar mostrou o valor de pedir uma avaliação explícita em vez de aceitar a primeira resposta.
+
+- Evidência: diferença entre os commits da v1 e da v2 de docs/02-requisitos.md.
