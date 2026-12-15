@@ -1,6 +1,6 @@
 # Terminal Perdido: documento de escopo (V1)
 
-Etapa 1 do T3. Gerado com apoio de IA a partir da entrevista guiada (registro R01). Precisa da revisão da equipe: itens marcados como *(proposta da IA)* não foram decididos pela equipe e estão listados na seção 8.
+Etapa 1 do T3. Gerado com apoio de IA a partir da entrevista guiada (registro R01). As propostas da IA foram revisadas e confirmadas pela equipe (ver seção 8).
 
 ## 1. Problema ou necessidade
 
@@ -28,7 +28,7 @@ Permitir que o jogador aprenda e pratique 8 comandos básicos de terminal (`ls`,
 
 ## 4. História e fases
 
-*(proposta da IA: a equipe escolheu "servidor antigo da universidade" e "3 fases"; os detalhes de cada fase abaixo ainda precisam ser confirmados)*
+*(mecânica das fases proposta pela IA e confirmada pela equipe, D6)*
 
 **Ambientação:** o jogador é um estagiário que ficou preso num servidor antigo e fictício da universidade, que será desligado à meia-noite. Para salvar os dados e sair, precisa descobrir a senha de root, que o antigo administrador deixou espalhada pelo sistema.
 
@@ -67,7 +67,7 @@ Os nomes exatos de arquivos, os textos e as senhas serão definidos na Etapa 4 (
 
 ## 7. Demonstração-alvo
 
-*(proposta da IA)* Sequência a digitar na apresentação. Os nomes de arquivos e pastas abaixo são apenas EXEMPLOS: os reais, e as senhas, serão definidos na Etapa 4 (`src/levels.js`).
+Sequência a digitar na apresentação. Os nomes de arquivos e pastas abaixo são apenas EXEMPLOS: os reais, e as senhas, serão definidos na Etapa 4 (`src/levels.js`).
 
 ```text
 help                          → lista os comandos (prova o help)
@@ -90,21 +90,21 @@ unlock <senha-final>          → mensagem de vitória no terminal
 
 ## 8. Decisões pendentes
 
-**Ainda pendentes (precisam de resposta da equipe):**
+**Ainda pendente:**
 
-- P1. Confirmar a mecânica de cada fase da seção 4 (proposta da IA).
 - P2. Nomes de arquivos, textos das pistas e senhas de cada fase (previsto para a Etapa 4).
-- P3. Confirmar o problema (seção 1) e o público "calouros" (seção 2), que foram redigidos pela IA a partir da escolha "diversão + ensino".
-- P4. Na senha, ignorar espaços no começo e no fim (a equipe decidiu só sobre maiúsculas; os espaços foram sugestão da IA).
 
 **Já decididas pela equipe:**
 
 
 | # | Questão | Decisão |
 | --- | --- | --- |
-| D1 | A senha diferencia maiúsculas de minúsculas? | Não: `unlock CAPIVARA` vale o mesmo que `unlock capivara`. (Espaços: ver P4.) |
+| D1 | A senha diferencia maiúsculas de minúsculas? | Não: `unlock CAPIVARA` vale o mesmo que `unlock capivara`. Espaços no começo e no fim são ignorados (D8). |
 | D2 | Histórico de comandos com as setas ↑/↓ entra na V1? | Sim. |
 | D3 | Como funciona o `grep`? | Procura em um único arquivo e não diferencia maiúsculas: `grep senha` também acha `SENHA`. |
 | D4 | Como é a vitória? | Uma mensagem de parabéns no próprio terminal, sem tela separada. |
 | D5 | Idioma das mensagens? | Tudo em português. |
+| D6 | A mecânica das 3 fases (seção 4) está aprovada? | Sim. |
+| D7 | O público são calouros sem experiência com terminal (seções 1 e 2)? | Sim. |
+| D8 | A senha ignora espaços sobrando no começo e no fim? | Sim. |
 

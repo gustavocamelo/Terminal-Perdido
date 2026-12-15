@@ -79,6 +79,8 @@ A IA conferiu o arquivo existente contra a regra "não invente nada que não ten
 - D1 incluía "ignorar espaços", que a equipe não tinha decidido → virou a pendência P4.
 - A seção 8 tinha sido renomeada para "Decisões tomadas", fugindo do formato pedido → voltou a ser "Decisões pendentes".
 
+Depois disso, a IA perguntou à equipe sobre P1, P3 e P4 em linguagem simples, e a equipe confirmou todas ("TA tduo certo"), gerando as decisões D6 a D8. Resta só P2 (conteúdo das fases), prevista para a Etapa 4.
+
 Lição registrada: sem a restrição explícita de não inventar, a IA preencheu lacunas por conta própria; com ela, as suposições ficaram visíveis.
 
 - Arquivo: docs/01-escopo.md (commit desta revisão)
