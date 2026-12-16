@@ -1,0 +1,48 @@
+
+ RUN  v5.1.2 E:/Usuários/Lucas S. N. Nobre/Terminal-Perdido
+
+ ✓ tests/vfs.test.js > listar > RF04: omite ocultos, ordena em minúsculas e marca diretórios com / 2ms
+ ✓ tests/vfs.test.js > listar > RF05: inclui ocultos quando pedido, sem . e .. 0ms
+ ✓ tests/vfs.test.js > listar > RF04: diretório vazio devolve lista vazia 0ms
+ ✓ tests/vfs.test.js > listar > RF04: diretório só com ocultos parece vazio 0ms
+ ✓ tests/vfs.test.js > listar > RF27: lista outro diretório a partir do caminho resolvido 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve docs 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve /home/admin 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve /home/admin/.backup 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve ../admin/.backup 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve . 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve ./docs/. 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve docs/.. 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: aceita barras duplas e final em docs/ 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: aceita barras duplas e final em docs//log.txt 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: aceita barras duplas e final em //home///admin// 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: / devolve a própria raiz 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: relativo a partir da raiz não gera barra dupla 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF07: .. a partir de /home/estagiario resulta em /home 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF07: .. a partir de / resulta em / 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF07: ../../.. a partir de /home resulta em / 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF07: /../../home a partir de /home/estagiario resulta em /home 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente nada falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente /nada falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente docs/nada falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente nada/.. falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente ... falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: arquivo usado como diretório em LEIA-ME.txt/ falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: arquivo usado como diretório em LEIA-ME.txt/. falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: arquivo usado como diretório em LEIA-ME.txt/.. falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: arquivo usado como diretório em LEIA-ME.txt/x falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho de arquivo resolve, mas não é diretório 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF10: nome herdado do JavaScript (constructor) não é arquivo 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF10: nome herdado do JavaScript (toString) não é arquivo 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF10: nome herdado do JavaScript (__proto__) não é arquivo 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF09: encontra o conteúdo de LEIA-ME.txt 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF09: encontra o conteúdo de .segredo.txt 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF09: encontra o conteúdo de /home/admin/bilhete.txt 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF28: ignora maiúsculas e devolve os nomes reais 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF06: não altera a árvore 0ms
+
+ Test Files  1 passed (1)
+      Tests  39 passed (39)
+   Start at  20:14:26
+   Duration  183ms (import 43%, transform 25%, tests 19%, worker 12%, environment 1%)
+
