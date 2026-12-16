@@ -119,8 +119,8 @@ COMANDOS: { [nome: string]: { executar: Comando, descricao: string, uso: string 
 // tipo Comando = (estado: Estado, args: string[]) → Resultado
 ```
 
-- **Regras:** `ls` reconhece `-a` em qualquer posição e usa o primeiro argumento que não começa com `-` como caminho; se o caminho for um arquivo, mostra só o nome real dele (RF30), porque `listar` aceita apenas diretórios; argumentos a mais são ignorados (RF29); `cd` sem argumento volta ao diretório inicial da fase atual, `estado.fases[estado.indiceFase].diretorioInicial` (RF25); `clear` devolve `limpar: true` (RF14).
-- **Depende de:** `vfs.js`, `mensagens.js`. **RFs:** RF03–RF14, RF25–RF30.
+- **Regras:** `ls` reconhece `-a` em qualquer posição (e também qualquer opção que comece com `-` e contenha `a` ou `A`, como `-la` e `-A`; RF31) e usa o primeiro argumento que não começa com `-` como caminho; se o caminho for um arquivo, mostra só o nome real dele (RF30), porque `listar` aceita apenas diretórios; argumentos a mais são ignorados (RF29); `cd` sem argumento volta ao diretório inicial da fase atual, `estado.fases[estado.indiceFase].diretorioInicial` (RF25); `clear` devolve `limpar: true` (RF14).
+- **Depende de:** `vfs.js`, `mensagens.js`. **RFs:** RF03–RF14, RF25–RF31.
 
 ### `src/game.js`
 
@@ -297,3 +297,4 @@ Os passos 4 e 5 podem ser feitos em paralelo por pessoas diferentes, porque depe
 | v1 | 2026-12-15 | Versão inicial gerada pelo Prompt 3 | R03 |
 | v1.1 | 2026-12-15 | Equipe confirma JS básico, campo `limpar` e D-ARQ-7; projeto npm criado com `--save-exact` (Vite 8.4.4, Vitest 5.1.2) e script `test` com `--passWithNoTests` | R03 |
 | v1.2 | 2026-12-16 | Regra do `ls` com arquivo em `commands.js` (RF30, decisão A11 da equipe) | R04 |
+| v1.3 | 2026-12-16 | `ls -la` e `ls -A` valem como `ls -a` (RF31, A12 e A14); descrições do `help` continuam em `commands.js` até a revisão dos textos (A13) | R05 |

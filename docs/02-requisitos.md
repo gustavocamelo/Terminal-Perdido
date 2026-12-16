@@ -1,6 +1,6 @@
-# Terminal Perdido: requisitos funcionais (v3.1)
+# Terminal Perdido: requisitos funcionais (v3.2)
 
-Etapa 2 do T3. A v1 foi gerada pela IA com o Prompt 2A e criticada pela própria IA com o Prompt 2B, no papel de professor avaliador (registro R02). Linhas marcadas com **(alterado)** ou **(novo)** mudaram da v1 para a v2. Na v3, a equipe respondeu às ambiguidades A1 a A10 (seguindo a recomendação da IA): RF21 e RF24 foram ajustados e RF25 a RF29 foram acrescentados. **A partir da v3, os IDs estão congelados.** Na v3.1 (Etapa 4B), a equipe decidiu a ambiguidade A11 e acrescentou o RF30, sem alterar os IDs existentes.
+Etapa 2 do T3. A v1 foi gerada pela IA com o Prompt 2A e criticada pela própria IA com o Prompt 2B, no papel de professor avaliador (registro R02). Linhas marcadas com **(alterado)** ou **(novo)** mudaram da v1 para a v2. Na v3, a equipe respondeu às ambiguidades A1 a A10 (seguindo a recomendação da IA): RF21 e RF24 foram ajustados e RF25 a RF29 foram acrescentados. **A partir da v3, os IDs estão congelados.** Na v3.1 (Etapa 4B), a equipe decidiu a ambiguidade A11 e acrescentou o RF30, sem alterar os IDs existentes. Na v3.2 (revisão da Etapa 4B), decidiu A12 e A14 (RF31) e A13.
 
 ## Crítica da v1 (Prompt 2B)
 
@@ -87,11 +87,12 @@ Os nomes reais de arquivos e senhas só serão definidos na Etapa 4 (pendência 
 | RF28 (novo) | Quando o jogador digita um nome de arquivo ou pasta com maiúsculas e minúsculas diferentes das reais, o sistema deve encontrá-lo mesmo assim (A3). | Estado: `/home/estagiario`. `cat leia-me.txt` → `Bem-vindo ao servidor.` `cd DOCS` → `pwd` mostra `/home/estagiario/docs`, com o nome real. |
 | RF29 (novo) | Quando um comando recebe argumentos a mais do que usa, o sistema deve ignorar os extras (A5). | Estado: `/home/estagiario`. `pwd abc` → `/home/estagiario`. `cat LEIA-ME.txt outro.txt` → `Bem-vindo ao servidor.` |
 | RF30 (novo na v3.1) | Quando o jogador digita `ls <caminho>` ou `ls -a <caminho>` com um arquivo existente, o sistema deve exibir o nome real desse arquivo, como no Linux (A11). | Estado: `/home/estagiario`. `ls LEIA-ME.txt` → `LEIA-ME.txt`. `ls leia-me.txt` → `LEIA-ME.txt`. `ls -a docs/log.txt` → `log.txt`. `pwd` continua `/home/estagiario`. |
+| RF31 (novo na v3.2) | Quando o jogador digita `ls` com uma opção que começa com `-` e contém a letra `a`, maiúscula ou minúscula (ex.: `-la`, `-al`, `-A`), o sistema deve tratá-la como `-a`; as demais opções são ignoradas (A12, A14). | Estado: `/home/estagiario`. `ls -la`, `ls -al`, `ls -A` e `LS -LA` → `.segredo.txt`, `docs/` e `LEIA-ME.txt`. `ls -l` → `docs/` e `LEIA-ME.txt`, sem erro. |
 
 ## Prioridade para o prazo (3 dias)
 
 - **Obrigatórios (sem eles, a demonstração não funciona):** RF01, RF03 a RF11, RF15, RF19 a RF23.
-- **Importantes, mas simples:** RF02, RF12, RF13, RF14, RF16, RF17, RF18 e RF25 a RF30.
+- **Importantes, mas simples:** RF02, RF12, RF13, RF14, RF16, RF17, RF18 e RF25 a RF31.
 - **Primeiro a cortar se faltar tempo:** RF24 (histórico com setas).
 
 ## Excluídos do escopo
@@ -123,3 +124,6 @@ A equipe seguiu a recomendação da IA em todas as respostas.
 | A9 | "Tela de vitória" no escopo contradiz D4. | Escopo corrigido para "mensagem de vitória no terminal". | docs/01-escopo.md |
 | A10 | Ao passar de fase, aparece a abertura da nova fase? | Sim. | RF21 |
 | A11 | O que faz `ls` com o caminho de um arquivo? (encontrada na revisão da Etapa 4A, registro R04) | Mostra o nome real do arquivo, como no Linux. | RF30 |
+| A12 | `ls -la` (forma comum em tutoriais) mostra os ocultos? (encontrada na Etapa 4B, registro R05) | Sim: qualquer opção com `-` que contenha `a` vale como `-a`; as outras são ignoradas. | RF31 |
+| A13 | As descrições do `help` ficam em `commands.js` (contrato) ou em `mensagens.js` (convenção)? (Etapa 4B, R05) | Por enquanto em `commands.js`; serão movidas para `MSG` na revisão dos textos (A8). | PROJETO.md |
+| A14 | `LS -LA` com Caps Lock ligado mostra os ocultos? (encontrada ao experimentar a Etapa 4B, R05) | Sim: a letra `a` da opção vale maiúscula ou minúscula, coerente com o `-A` do Linux. | RF31 |
