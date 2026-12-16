@@ -1,0 +1,106 @@
+
+ RUN  v5.1.2 E:/Usuários/Lucas S. N. Nobre/Terminal-Perdido
+
+ ✓ tests/parser.test.js > analisar > RF16: comando em maiúsculas ou misturado vira minúsculas 2ms
+ ✓ tests/parser.test.js > analisar > RF16: argumentos mantêm as maiúsculas digitadas 0ms
+ ✓ tests/parser.test.js > analisar > RF17: ignora espaços antes, depois e entre as palavras 0ms
+ ✓ tests/parser.test.js > analisar > RF17: exemplo do PROJETO.md 0ms
+ ✓ tests/parser.test.js > analisar > RF17: tabulação também separa palavras 0ms
+ ✓ tests/parser.test.js > analisar > RF18: linha vazia ou só espaços ("") não tem comando 0ms
+ ✓ tests/parser.test.js > analisar > RF18: linha vazia ou só espaços ("   ") não tem comando 0ms
+ ✓ tests/parser.test.js > analisar > RF18: linha vazia ou só espaços ("\t") não tem comando 0ms
+ ✓ tests/parser.test.js > analisar > RF13: comando sem argumentos devolve lista vazia 0ms
+ ✓ tests/vfs.test.js > listar > RF04: omite ocultos, ordena em minúsculas e marca diretórios com / 2ms
+ ✓ tests/vfs.test.js > listar > RF05: inclui ocultos quando pedido, sem . e .. 0ms
+ ✓ tests/vfs.test.js > listar > RF04: diretório vazio devolve lista vazia 0ms
+ ✓ tests/vfs.test.js > listar > RF04: diretório só com ocultos parece vazio 0ms
+ ✓ tests/vfs.test.js > listar > RF27: lista outro diretório a partir do caminho resolvido 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve docs 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve /home/admin 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve /home/admin/.backup 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve ../admin/.backup 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve . 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve ./docs/. 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve docs/.. 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: aceita barras duplas e final em docs/ 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: aceita barras duplas e final em docs//log.txt 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: aceita barras duplas e final em //home///admin// 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: / devolve a própria raiz 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: relativo a partir da raiz não gera barra dupla 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF07: .. a partir de /home/estagiario resulta em /home 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF07: .. a partir de / resulta em / 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF07: ../../.. a partir de /home resulta em / 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF07: /../../home a partir de /home/estagiario resulta em /home 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente nada falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente /nada falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente docs/nada falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente nada/.. falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente ... falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: arquivo usado como diretório em LEIA-ME.txt/ falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: arquivo usado como diretório em LEIA-ME.txt/. falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: arquivo usado como diretório em LEIA-ME.txt/.. falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: arquivo usado como diretório em LEIA-ME.txt/x falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho de arquivo resolve, mas não é diretório 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF10: nome herdado do JavaScript (constructor) não é arquivo 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF10: nome herdado do JavaScript (toString) não é arquivo 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF10: nome herdado do JavaScript (__proto__) não é arquivo 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF09: encontra o conteúdo de LEIA-ME.txt 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF09: encontra o conteúdo de .segredo.txt 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF09: encontra o conteúdo de /home/admin/bilhete.txt 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF28: ignora maiúsculas e devolve os nomes reais 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF06: não altera a árvore 0ms
+ ✓ tests/commands.test.js > COMANDOS > RF02: tem os 6 comandos de terminal, cada um com descrição 2ms
+ ✓ tests/commands.test.js > pwd > RF03: mostra o diretório atual 0ms
+ ✓ tests/commands.test.js > pwd > RF29: ignora argumentos a mais 0ms
+ ✓ tests/commands.test.js > ls > RF04: lista os não ocultos, ordenados, com / nos diretórios 1ms
+ ✓ tests/commands.test.js > ls > RF05: ls -a inclui os ocultos, sem . e .. 0ms
+ ✓ tests/commands.test.js > ls > RF31: ls -la vale como ls -a 0ms
+ ✓ tests/commands.test.js > ls > RF31: ls -al vale como ls -a 0ms
+ ✓ tests/commands.test.js > ls > RF31: ls -A vale como ls -a 0ms
+ ✓ tests/commands.test.js > ls > RF31: ls -LA vale como ls -a 0ms
+ ✓ tests/commands.test.js > ls > RF31: outras opções são ignoradas sem erro 0ms
+ ✓ tests/commands.test.js > ls > RF27: lista outro diretório sem mudar o diretório atual 0ms
+ ✓ tests/commands.test.js > ls > RF27: -a antes ou depois do caminho 0ms
+ ✓ tests/commands.test.js > ls > RF27: diretório inexistente mostra erro 0ms
+ ✓ tests/commands.test.js > ls > RF30: caminho de arquivo mostra o nome real do arquivo 0ms
+ ✓ tests/commands.test.js > ls > RF29: usa só o primeiro caminho e ignora os extras 0ms
+ ✓ tests/commands.test.js > ls > RF28: ls aceita maiúsculas diferentes das reais 0ms
+ ✓ tests/commands.test.js > cd > RF06: entra em diretório relativo, absoluto e oculto 0ms
+ ✓ tests/commands.test.js > cd > RF06: cd com sucesso não mostra nada 0ms
+ ✓ tests/commands.test.js > cd > RF07: em /home/estagiario, cd .. vai para /home sem erro 0ms
+ ✓ tests/commands.test.js > cd > RF07: em /, cd .. vai para / sem erro 0ms
+ ✓ tests/commands.test.js > cd > RF07: em /home, cd ../../.. vai para / sem erro 0ms
+ ✓ tests/commands.test.js > cd > RF08: diretório inexistente mostra erro e mantém o diretório 0ms
+ ✓ tests/commands.test.js > cd > RF08: arquivo mostra erro e mantém o diretório 0ms
+ ✓ tests/commands.test.js > cd > RF25: cd sem argumento volta ao diretório inicial da fase 0ms
+ ✓ tests/commands.test.js > cd > RF25: o diretório inicial é o da fase atual, não o da primeira 0ms
+ ✓ tests/commands.test.js > cd > RF28: cd DOCS guarda o nome real 0ms
+ ✓ tests/commands.test.js > cd > RF29: ignora argumentos a mais 0ms
+ ✓ tests/commands.test.js > cd > RF06: cd muda só o diretório; o resto do estado continua igual 0ms
+ ✓ tests/commands.test.js > cat > RF09: cat LEIA-ME.txt mostra o conteúdo 0ms
+ ✓ tests/commands.test.js > cat > RF09: cat .segredo.txt mostra o conteúdo 0ms
+ ✓ tests/commands.test.js > cat > RF09: cat /home/admin/bilhete.txt mostra o conteúdo 0ms
+ ✓ tests/commands.test.js > cat > RF09: arquivo com várias linhas vira várias linhas de saída 0ms
+ ✓ tests/commands.test.js > cat > RF10: arquivo inexistente mostra erro 0ms
+ ✓ tests/commands.test.js > cat > RF10: diretório mostra erro e não muda o estado 0ms
+ ✓ tests/commands.test.js > cat > RF13: cat sem argumento mostra o uso 0ms
+ ✓ tests/commands.test.js > cat > RF28: cat leia-me.txt encontra LEIA-ME.txt 0ms
+ ✓ tests/commands.test.js > cat > RF29: cat com dois arquivos mostra só o primeiro 0ms
+ ✓ tests/commands.test.js > grep > RF11: mostra as linhas com o trecho, na ordem, sem diferenciar maiúsculas 0ms
+ ✓ tests/commands.test.js > grep > RF11: a palavra pode ser parte de outra palavra 0ms
+ ✓ tests/commands.test.js > grep > RF12: arquivo inexistente mostra erro 0ms
+ ✓ tests/commands.test.js > grep > RF12: diretório mostra erro 0ms
+ ✓ tests/commands.test.js > grep > RF13: grep com argumentos [] mostra o uso 0ms
+ ✓ tests/commands.test.js > grep > RF13: grep com argumentos ["senha"] mostra o uso 0ms
+ ✓ tests/commands.test.js > grep > RF26: nenhuma linha encontrada 0ms
+ ✓ tests/commands.test.js > grep > RF29: ignora argumentos depois do arquivo 0ms
+ ✓ tests/commands.test.js > clear > RF14: devolve limpar: true e mantém diretório e fase 0ms
+ ✓ tests/commands.test.js > clear > RF14: os outros comandos devolvem limpar: false 0ms
+ ✓ tests/commands.test.js > fases e imutabilidade > RF21: os comandos usam o sistema de arquivos da fase atual 0ms
+ ✓ tests/commands.test.js > fases e imutabilidade > RF06: nenhum comando altera o estado recebido nem as fases 0ms
+
+ Test Files  3 passed (3)
+      Tests  97 passed (97)
+   Start at  20:59:06
+   Duration  225ms (transform 48%, import 28%, tests 15%, worker 9%)
+

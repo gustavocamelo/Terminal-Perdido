@@ -1,0 +1,44 @@
+Etapa 4B: teste exploratório manual feito por Lucas Soares Nery Nobre em 2026-12-16,
+usando um mini-terminal de apoio (script fora do repositório, gerado pela IA) que liga
+src/parser.js e src/commands.js à fase de teste FT1. A linha [parser] mostra o que
+analisar() devolveu. Saída copiada do terminal sem edição.
+
+E:\Usuários\Lucas S. N. Nobre>node "E:\RTemp\claude\E--Usu-rios-Lucas-S--N--Nobre-Terminal-Perdido\fd64b96f-d396-4b32-92f4-7954b832e840\scratchpad\experimentar.mjs"
+Fase de teste FT1. Comandos da 4B: ls, cd, pwd, cat, grep, clear. Digite 'sair' para terminar.
+
+estagiario@servidor:/home/estagiario$ cd
+   [parser] → {"comando":"cd","args":[]}
+estagiario@servidor:/home/estagiario$ grep
+   [parser] → {"comando":"grep","args":[]}
+uso: grep <palavra> <arquivo>
+estagiario@servidor:/home/estagiario$ grep sigma 2
+   [parser] → {"comando":"grep","args":["sigma","2"]}
+grep: 2: arquivo não encontrado
+estagiario@servidor:/home/estagiario$ cd pwd cat  grep clear
+   [parser] → {"comando":"cd","args":["pwd","cat","grep","clear"]}
+cd: pwd: diretório não encontrado
+estagiario@servidor:/home/estagiario$ ls
+   [parser] → {"comando":"ls","args":[]}
+docs/
+LEIA-ME.txt
+estagiario@servidor:/home/estagiario$ cat
+   [parser] → {"comando":"cat","args":[]}
+uso: cat <arquivo>
+estagiario@servidor:/home/estagiario$ ls
+   [parser] → {"comando":"ls","args":[]}
+docs/
+LEIA-ME.txt
+estagiario@servidor:/home/estagiario$ cd
+   [parser] → {"comando":"cd","args":[]}
+estagiario@servidor:/home/estagiario$ cat
+   [parser] → {"comando":"cat","args":[]}
+uso: cat <arquivo>
+estagiario@servidor:/home/estagiario$ grep
+   [parser] → {"comando":"grep","args":[]}
+uso: grep <palavra> <arquivo>
+estagiario@servidor:/home/estagiario$
+   [parser] → {"comando":null,"args":[]}
+estagiario@servidor:/home/estagiario$ grep abrir arquivo
+   [parser] → {"comando":"grep","args":["abrir","arquivo"]}
+grep: arquivo: arquivo não encontrado
+estagiario@servidor:/home/estagiario$
