@@ -37,7 +37,31 @@
 | T35 | RF30 | fronteira | FT1, /home/estagiario | `ls leia-me.txt` | LEIA-ME.txt | LEIA-ME.txt | passou |
 | T36 | RF31 | fronteira | FT1, /home/estagiario | `LS -LA` | .segredo.txt / docs/ / LEIA-ME.txt | .segredo.txt / docs/ / LEIA-ME.txt | passou |
 | T37 | RF32 | típico | fase com abertura "linha 1\nlinha 2" | iniciar o jogo | 2 linhas: linha 1 \| linha 2 | 2 linhas: linha 1 \| linha 2 | passou |
-| T38 | RF21–RF23 | típico | fases reais (src/levels.js) (antes: `(solução das 3 fases, 20 comandos)`) | `unlock liberdade` | Parabéns! Você escapou do servidor. | Parabéns! Você escapou do servidor. | passou |
+| T38 | RF21–RF23 | típico | fases reais (src/levels.js) (antes: `(solução das 5 fases, 30 comandos)`) | `unlock meianoite` | Parabéns! Você escapou do servidor. | Parabéns! Você escapou do servidor. | passou |
 | T39 | RF24 | fronteira | histórico com `ls`, `""`, `pwd` | ↑ ↑ ↑ ↓ ↓ | pwd, ls, ls, pwd, (vazio) | pwd, ls, ls, pwd, (vazio) | passou |
 
 39 de 39 casos passaram (gerado em 2026-12-17).
+
+## Verificação da progressão das cinco fases
+
+Além dos casos unitários acima, a sequência completa de comandos foi executada diretamente sobre as cinco fases reais definidas em `src/levels.js`. Em cada etapa, foi conferido o avanço para a fase seguinte; na última, foi conferido o estado de vitória.
+
+| Etapa | Ação final da etapa | Estado observado | Resultado |
+| --- | --- | --- | --- |
+| Fase 1 — Login | `unlock girassol` | Avançou para a fase 2 — Rastros. | passou |
+| Fase 2 — Rastros | `unlock pinguim` | Avançou para a fase 3 — Root. | passou |
+| Fase 3 — Root | `unlock liberdade` | Avançou para a fase 4 — Backups. | passou |
+| Fase 4 — Backups | `unlock tartaruga` | Avançou para a fase 5 — Meia-noite. | passou |
+| Fase 5 — Meia-noite | `unlock meianoite` | Estado `venceu = true`; exibiu a mensagem de vitória. | passou |
+| Após a vitória | `unlock qualquer` | A mensagem de vitória foi mantida; o estado continuou vencido. | passou |
+
+A sequência completa utilizou os comandos previstos no roteiro: `help`, `ls`, `ls -a`, `cd`, `cat`, `grep` e `unlock`. As senhas verificadas foram `girassol`, `pinguim`, `liberdade`, `tartaruga` e `meianoite`.
+
+## Observações sobre a interpretação dos resultados
+
+- Os casos T01–T27 e T30–T37 verificam comandos e comportamentos usando as fases fictícias `FT1` e `FT2` de `tests/fixtures.js`. Essas fixtures são cenários isolados de teste, não representam a quantidade nem a ordem das fases do jogo entregue.
+- O caso T28 também usa a fixture sintética `FT2` como última fase. Portanto, `unlock tatu` é uma senha de teste da fixture, não uma senha do jogo real.
+- O caso T29 verifica o comportamento do motor depois da vitória usando as mesmas fixtures sintéticas.
+- O caso T38 percorre a solução das cinco fases reais e confirma a mensagem de vitória ao final. A tabela complementar acima detalha a transição entre cada fase.
+- A geração desta tabela executa `node tests/tabela-testes.mjs`. A suíte automatizada do Vitest (`npm test`) não foi contabilizada nesta execução: as dependências do projeto não estavam disponíveis e a tentativa de instalação (`npm ci`) não foi concluída dentro do tempo disponível.
+- A tela visual de fim de jogo, o bloqueio do campo de entrada e o funcionamento do botão `Jogar de novo` são comportamentos da interface em `src/ui.js`. Eles ainda precisam de validação manual no navegador; não são comprovados pela tabela de testes do motor.

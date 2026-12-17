@@ -1,6 +1,7 @@
 // ÚNICO módulo que toca no DOM (D-ARQ-1). Toda a lógica fica em game.js e historico.js.
 // Segurança: o texto vai para a tela só com textContent, nunca com innerHTML.
 import { criarJogo, executar, prompt } from "./game.js";
+import { MSG } from "./mensagens.js";
 import { criarHistorico, adicionar, anterior, proximo } from "./historico.js";
 
 export function iniciarUI(doc, fases) {
@@ -14,6 +15,20 @@ export function iniciarUI(doc, fases) {
     div.className = classe;
     div.textContent = linha;
     saida.append(div);
+  }
+
+  // Tela de fim: banner, campo de entrada travado e botão para recomeçar (recarrega a página).
+  function mostrarFim() {
+    for (const linha of MSG.fim(estado.fases.length)) mostrar(linha, "linha fim");
+    entrada.disabled = true;
+    entrada.placeholder = MSG.fimDeJogo;
+    const botao = doc.createElement("button");
+    botao.type = "button";
+    botao.className = "reiniciar";
+    botao.textContent = MSG.jogarDeNovo;
+    botao.addEventListener("click", () => doc.defaultView.location.reload());
+    saida.append(botao);
+    botao.focus();
   }
 
   function atualizarPrompt() {
@@ -42,6 +57,8 @@ export function iniciarUI(doc, fases) {
     estado = r.novoEstado;
     atualizarPrompt();
     entrada.value = "";
+    // A vitória na última fase encerra o jogo e mostra a tela de fim.
+    if (estado.venceu) mostrarFim();
     // Rola até o fim da página, para o prompt continuar à vista com a margem de baixo
     // (scrollIntoView no campo o deixava colado na borda da janela; ver R08).
     const pagina = doc.scrollingElement;

@@ -28,11 +28,29 @@ const SOLUCAO_FASE3 = [
   "unlock liberdade",
 ];
 
+const SOLUCAO_FASE4 = [
+  "cat LEIA-ME.txt",
+  "grep OK inventario.txt",
+  "cd fev",
+  "ls -a",
+  "cat .chave.txt",
+  "unlock tartaruga",
+];
+const SOLUCAO_FASE5 = [
+  "ls -a",
+  "cat .aviso",
+  "grep 23:59 /var/log/desligamento.log",
+  "unlock meianoite",
+];
+const TODAS_AS_SOLUCOES = [SOLUCAO_FASE1, SOLUCAO_FASE2, SOLUCAO_FASE3, SOLUCAO_FASE4, SOLUCAO_FASE5];
+
 // Estado no início de cada fase, chegando lá pela solução real.
 const inicioDaFase = [
   novoJogo(),
   jogar(novoJogo(), ...SOLUCAO_FASE1).novoEstado,
   jogar(novoJogo(), ...SOLUCAO_FASE1, ...SOLUCAO_FASE2).novoEstado,
+  jogar(novoJogo(), ...SOLUCAO_FASE1, ...SOLUCAO_FASE2, ...SOLUCAO_FASE3).novoEstado,
+  jogar(novoJogo(), ...SOLUCAO_FASE1, ...SOLUCAO_FASE2, ...SOLUCAO_FASE3, ...SOLUCAO_FASE4).novoEstado,
 ];
 
 // Percorre a árvore e devolve [caminho, nó] de todos os nós, exceto a raiz.
@@ -50,8 +68,8 @@ const conteudos = (fase) =>
     .map(([, no]) => no.conteudo);
 
 describe("estrutura das fases", () => {
-  it("RF01: existem 3 fases, cada uma com nome, abertura, senha e dica", () => {
-    expect(FASES).toHaveLength(3);
+  it("RF01: existem 5 fases, cada uma com nome, abertura, senha e dica", () => {
+    expect(FASES).toHaveLength(5);
     for (const fase of FASES) {
       for (const campo of ["nome", "abertura", "senha", "dica"]) {
         expect(typeof fase[campo]).toBe("string");
@@ -74,7 +92,7 @@ describe("estrutura das fases", () => {
 
   it("RF20: senhas são uma palavra só, sem espaço e sem acento, e todas diferentes", () => {
     for (const fase of FASES) expect(fase.senha).toMatch(/^[a-z]+$/);
-    expect(new Set(FASES.map((f) => f.senha)).size).toBe(3);
+    expect(new Set(FASES.map((f) => f.senha)).size).toBe(FASES.length);
   });
 
   it.each(FASES.map((f) => [f.nome, f]))(
@@ -186,15 +204,108 @@ describe("fase 3 — Root", () => {
     expect("liber" + "da" + "de").toBe(FASES[2].senha);
   });
 
-  it("RF23: a solução da fase 3 termina o jogo com a mensagem de vitória", () => {
+  it("RF21: a solução da fase 3 leva à fase 4, em /srv/backup, sem vencer o jogo", () => {
     const r = jogar(fase3, ...SOLUCAO_FASE3);
+    expect(r.saida[0]).toBe(MSG.senhaCorreta(4));
+    expect(faseAtual(r.novoEstado).nome).toBe("Backups");
+    expect(r.novoEstado.diretorio).toBe("/srv/backup");
+    expect(r.novoEstado.venceu).toBe(false);
+  });
+});
+
+describe("fase 4 — Backups", () => {
+  const fase4 = inicioDaFase[3];
+
+  it("RF09: o LEIA-ME cita o inventario.txt e a palavra OK", () => {
+    const texto = jogar(fase4, "cat LEIA-ME.txt").saida.join("\n");
+    expect(texto).toContain("inventario.txt");
+    expect(texto).toContain("OK");
+  });
+
+  it("RF11: grep OK no inventário devolve uma única linha, a da cópia fev", () => {
+    const achadas = jogar(fase4, "grep OK inventario.txt").saida;
+    expect(achadas).toHaveLength(1);
+    expect(achadas[0]).toContain("fev");
+  });
+
+  it("RF04/RF05: a chave de cada cópia só aparece com ls -a", () => {
+    for (const pasta of ["jan", "fev", "mar"]) {
+      expect(jogar(fase4, `ls ${pasta}`).saida).not.toContain(".chave.txt");
+      expect(jogar(fase4, `ls -a ${pasta}`).saida).toContain(".chave.txt");
+    }
+  });
+
+  it("RF20: as chaves falsas de jan e mar existem, mas são recusadas", () => {
+    for (const [pasta, falsa] of [["jan", "pato"], ["mar", "coelho"]]) {
+      expect(jogar(fase4, `cat ${pasta}/.chave.txt`).saida.join(" ")).toContain(falsa);
+      const r = executar(fase4, `unlock ${falsa}`);
+      expect(r.saida).toEqual([MSG.senhaIncorreta]);
+      expect(r.novoEstado).toBe(fase4);
+    }
+  });
+
+  it("RF03/RF28: cd entra na pasta (inclusive com maiúsculas) e cd .. volta ao /srv/backup", () => {
+    expect(jogar(fase4, "cd FEV", "pwd").saida).toEqual(["/srv/backup/fev"]);
+    expect(jogar(fase4, "cd fev", "cd ..").novoEstado.diretorio).toBe("/srv/backup");
+  });
+
+  it("RF21: a solução da fase 4 leva à fase 5, em /home/admin", () => {
+    const r = jogar(fase4, ...SOLUCAO_FASE4);
+    expect(r.saida[0]).toBe(MSG.senhaCorreta(5));
+    expect(faseAtual(r.novoEstado).nome).toBe("Meia-noite");
+    expect(r.novoEstado.diretorio).toBe("/home/admin");
+  });
+});
+
+describe("fase 5 — Meia-noite", () => {
+  const fase5 = inicioDaFase[4];
+
+  it("RF04/RF05: o aviso só aparece com ls -a", () => {
+    expect(jogar(fase5, "ls").saida).not.toContain(".aviso");
+    expect(jogar(fase5, "ls -a").saida).toContain(".aviso");
+  });
+
+  it("RF09: o aviso indica o horário e o log, sem entregar a senha", () => {
+    const texto = jogar(fase5, "cat .aviso").saida.join("\n");
+    expect(texto).toContain("23:59");
+    expect(texto).toContain("/var/log/desligamento.log");
+    expect(texto).not.toContain("meianoite");
+  });
+
+  it("RF11: grep 23:59 devolve uma única linha, a da senha, num log com várias senhas isca", () => {
+    const achadas = jogar(fase5, "grep 23:59 /var/log/desligamento.log").saida;
+    expect(achadas).toHaveLength(1);
+    expect(achadas[0]).toContain("meianoite");
+    expect(jogar(fase5, "grep senha /var/log/desligamento.log").saida.length).toBeGreaterThan(1);
+  });
+
+  it("RF22: as senhas isca do log são recusadas", () => {
+    for (const falsa of ["caracol", "relogio", "ampulheta"]) {
+      const r = executar(fase5, `unlock ${falsa}`);
+      expect(r.saida).toEqual([MSG.senhaIncorreta]);
+      expect(r.novoEstado.venceu).toBe(false);
+    }
+  });
+
+  it("RF16/RF20: a senha vale com MAIÚSCULAS e espaços sobrando", () => {
+    expect(executar(fase5, "  UNLOCK   MeiaNoite  ").novoEstado.venceu).toBe(true);
+  });
+
+  it("RF23: a solução da fase 5 termina o jogo com a mensagem de vitória", () => {
+    const r = jogar(fase5, ...SOLUCAO_FASE5);
+    expect(r.saida).toEqual([MSG.vitoria]);
+    expect(r.novoEstado.venceu).toBe(true);
+  });
+
+  it("RF23: depois da vitória, unlock só repete a mensagem de vitória", () => {
+    const r = jogar(fase5, ...SOLUCAO_FASE5, "unlock qualquercoisa");
     expect(r.saida).toEqual([MSG.vitoria]);
     expect(r.novoEstado.venceu).toBe(true);
   });
 });
 
 describe("senhas fora de lugar", () => {
-  it.each([0, 1, 2])("RF22: na fase %i, as senhas das outras fases são recusadas", (i) => {
+  it.each([0, 1, 2, 3, 4])("RF22: na fase %i, as senhas das outras fases são recusadas", (i) => {
     for (const [j, outra] of FASES.entries()) {
       if (j === i) continue;
       const r = executar(inicioDaFase[i], `unlock ${outra.senha}`);
@@ -212,19 +323,35 @@ describe("senhas fora de lugar", () => {
 
 describe("partida completa", () => {
   it("RF01-RF23: a solução inteira, só com executar(), vai da fase 1 à vitória", () => {
-    const r = jogar(novoJogo(), ...SOLUCAO_FASE1, ...SOLUCAO_FASE2, ...SOLUCAO_FASE3);
+    const r = jogar(novoJogo(), ...TODAS_AS_SOLUCOES.flat());
     expect(r.saida).toEqual([MSG.vitoria]);
-    expect(r.novoEstado.indiceFase).toBe(2);
+    expect(r.novoEstado.indiceFase).toBe(4);
     expect(r.novoEstado.venceu).toBe(true);
+  });
+
+  it("RF23: só a última fase vence o jogo (nenhuma solução anterior termina a partida)", () => {
+    let estado = novoJogo();
+    TODAS_AS_SOLUCOES.forEach((solucao, i) => {
+      estado = jogar(estado, ...solucao).novoEstado;
+      expect(estado.venceu, `após a fase ${i + 1}`).toBe(i === TODAS_AS_SOLUCOES.length - 1);
+    });
   });
 
   it("RF21: nenhum comando da solução dá erro", () => {
     let estado = novoJogo();
-    for (const linha of [...SOLUCAO_FASE1, ...SOLUCAO_FASE2, ...SOLUCAO_FASE3]) {
+    for (const linha of TODAS_AS_SOLUCOES.flat()) {
       const r = executar(estado, linha);
       const texto = r.saida.join("\n");
       expect(texto, linha).not.toMatch(/não encontrad|não é um diretório|é um diretório|uso:|senha incorreta/);
       estado = r.novoEstado;
     }
+  });
+});
+
+describe("tela de fim", () => {
+  it("RF23: o texto da tela de fim avisa que o jogo acabou e cita o número de fases", () => {
+    const texto = MSG.fim(FASES.length).join("\n");
+    expect(texto).toContain("FIM DE JOGO");
+    expect(texto).toContain(`${FASES.length} fases`);
   });
 });

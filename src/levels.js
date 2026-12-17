@@ -1,4 +1,4 @@
-// Conteúdo das 3 fases reais (Etapa 4D, pendência P2). Só dados, nenhuma lógica de jogo.
+// Conteúdo das 5 fases reais (Etapa 4D, pendência P2). Só dados, nenhuma lógica de jogo.
 // Mecânica de cada fase: docs/01-escopo.md, seção 4.
 
 const dir = (filhos) => ({ tipo: "dir", filhos });
@@ -154,4 +154,113 @@ const ROOT = {
   }),
 };
 
-export const FASES = [LOGIN, RASTROS, ROOT];
+// Fase 4 — Backups: grep no inventário decide qual pasta abrir; a chave fica oculta (ls -a).
+// Duas pastas iscas têm chaves falsas. Senha: tartaruga.
+const BACKUPS = {
+  nome: "Backups",
+  abertura: [
+    "Fase 4: Backups.",
+    "Agora você é root, mas o desligamento continua marcado.",
+    "Para salvar os dados, é preciso restaurar a cópia de segurança certa.",
+    "Comece lendo o LEIA-ME.txt.",
+  ].join("\n"),
+  diretorioInicial: "/srv/backup",
+  senha: "tartaruga",
+  dica: [
+    "O LEIA-ME.txt explica o plano.",
+    "Use grep OK inventario.txt para descobrir qual cópia é a boa.",
+    "Entre na pasta dela com cd e use ls -a para achar a chave escondida.",
+  ].join("\n"),
+  raiz: dir({
+    srv: dir({
+      backup: dir({
+        "LEIA-ME.txt": arquivo(
+          [
+            "Sala de backups do servidor.",
+            "Existem três cópias: jan, fev e mar. Só uma delas está boa.",
+            "O inventario.txt marca a cópia boa com a palavra OK.",
+            "Entre na pasta dela: a chave de restauração está escondida lá dentro.",
+          ].join("\n"),
+        ),
+        "inventario.txt": arquivo(
+          [
+            "jan: CORROMPIDO (falha no disco)",
+            "jan: tentativa de reparo sem sucesso",
+            "fev: verificado, tudo certo: OK",
+            "fev: 2 GB, assinatura conferida",
+            "mar: INCOMPLETO (cópia interrompida)",
+            "mar: faltam arquivos",
+          ].join("\n"),
+        ),
+        jan: dir({
+          "dados.txt": arquivo("Cópia de janeiro.\nEsta cópia está corrompida: não confie nela."),
+          ".chave.txt": arquivo("chave de restauração: pato"),
+        }),
+        fev: dir({
+          "dados.txt": arquivo("Cópia de fevereiro.\nTudo conferido, nenhum arquivo faltando."),
+          ".chave.txt": arquivo("chave de restauração: tartaruga"),
+        }),
+        mar: dir({
+          "dados.txt": arquivo("Cópia de março.\nA cópia parou na metade e ficou incompleta."),
+          ".chave.txt": arquivo("chave de restauração: coelho"),
+        }),
+      }),
+    }),
+  }),
+};
+
+// Fase 5 — Meia-noite: o aviso oculto dá o horário (23:59) e o grep acha a linha certa
+// num log com senhas isca em outros horários. Senha: meianoite.
+const MEIA_NOITE = {
+  nome: "Meia-noite",
+  abertura: [
+    "Fase 5: Meia-noite.",
+    "Os dados estão salvos, mas o desligamento ainda vai acontecer.",
+    "O administrador deixou um aviso escondido para cancelá-lo.",
+  ].join("\n"),
+  diretorioInicial: "/home/admin",
+  senha: "meianoite",
+  dica: [
+    "Use ls -a para ver o aviso escondido e leia-o com cat.",
+    "Depois use grep com o horário do aviso no arquivo de log.",
+  ].join("\n"),
+  raiz: dir({
+    home: dir({
+      admin: dir({
+        "lembrete.txt": arquivo(
+          "Última tarefa do dia: cancelar o desligamento.\nO aviso importante está escondido aqui mesmo.",
+        ),
+        ".aviso": arquivo(
+          [
+            "O desligamento automático está marcado para 23:59.",
+            "A senha que cancela o desligamento está no log, na linha desse horário.",
+            "Log: /var/log/desligamento.log",
+            "Cuidado: há outras senhas por lá, mas só a do horário certo vale.",
+          ].join("\n"),
+        ),
+      }),
+    }),
+    var: dir({
+      log: dir({
+        "desligamento.log": arquivo(
+          [
+            "[23:50] aviso: faltam 10 minutos para o desligamento",
+            "[23:51] serviço de impressão encerrado",
+            "[23:52] usuário estagiario ainda conectado",
+            "[23:53] backup restaurado com sucesso",
+            "[23:54] aviso: faltam 5 minutos para o desligamento",
+            "[23:55] memória liberada: 1024 MB",
+            "[23:56] senha de cancelamento (modelo antigo): caracol",
+            "[23:57] aviso: faltam 3 minutos para o desligamento",
+            "[23:58] senha de cancelamento (expirada): relogio",
+            "[23:59] senha de cancelamento: meianoite",
+            "[00:00] desligamento executado",
+            "[00:01] senha de cancelamento (tarde demais): ampulheta",
+          ].join("\n"),
+        ),
+      }),
+    }),
+  }),
+};
+
+export const FASES = [LOGIN, RASTROS, ROOT, BACKUPS, MEIA_NOITE];

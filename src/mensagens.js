@@ -11,6 +11,19 @@ export const MSG = {
   senhaIncorreta: "unlock: senha incorreta",
   senhaCorreta: (n) => `Senha correta! Indo para a fase ${n}.`,
   vitoria: "Parabéns! Você escapou do servidor.",
+  // Tela de fim de jogo, mostrada pela interface depois da vitória (n = número de fases).
+  fim: (n) => [
+    "",
+    "==============================",
+    "          FIM DE JOGO",
+    "==============================",
+    `Você resolveu as ${n} fases e escapou do servidor.`,
+    "O desligamento foi cancelado e os dados estão salvos.",
+    "Obrigado por jogar Terminal Perdido!",
+    "",
+  ],
+  jogarDeNovo: "Jogar de novo",
+  fimDeJogo: "fim de jogo",
   prompt: (dir) => `estagiario@servidor:${dir}$`,
   // Descrições mostradas pelo help, uma por comando (A13: estavam em commands.js e game.js).
   descricao: {

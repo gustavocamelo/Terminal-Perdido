@@ -1,11 +1,9 @@
-# Terminal Perdido: requisitos funcionais (v3.4)
-
-Etapa 2 do T3. A v1 foi gerada pela IA com o Prompt 2A e criticada pela própria IA com o Prompt 2B, no papel de professor avaliador (registro R02). Linhas marcadas com **(alterado)** ou **(novo)** mudaram da v1 para a v2. Na v3, a equipe respondeu às ambiguidades A1 a A10 (seguindo a recomendação da IA): RF21 e RF24 foram ajustados e RF25 a RF29 foram acrescentados. **A partir da v3, os IDs estão congelados.** Na v3.1 (Etapa 4B), a equipe decidiu a ambiguidade A11 e acrescentou o RF30, sem alterar os IDs existentes. Na v3.2 (revisão da Etapa 4B), decidiu A12 e A14 (RF31) e A13. Na v3.3 (revisão da Etapa 4C), decidiu A15 (RF32), A16 e A17. Na v3.4 (etapas 4D e 4E), a A13 foi concluída e as ambiguidades A18 a A22 foram registradas, à espera da decisão da equipe; nenhum RF mudou.
-
+# Terminal Perdido: requisitos funcionais (v3.5)
+Etapa 2 do T3. A v1 foi gerada pela IA com o Prompt 2A e criticada pela própria IA com o Prompt 2B, no papel de professor avaliador (registro R02). Linhas marcadas com **(alterado)** ou **(novo)** mudaram da v1 para a v2. Na v3, a equipe respondeu às ambiguidades A1 a A10 (seguindo a recomendação da IA): RF21 e RF24 foram ajustados e RF25 a RF29 foram acrescentados.
+**A partir da v3, os IDs estão congelados.** Na v3.1 (Etapa 4B), a equipe decidiu a ambiguidade A11 e acrescentou o RF30, sem alterar os IDs existentes. Na v3.2 (revisão da Etapa 4B), decidiu A12 e A14 (RF31) e A13. Na v3.3 (revisão da Etapa 4C), decidiu A15 (RF32), A16 e A17. Na v3.4 (etapas 4D e 4E), a A13 foi concluída e as ambiguidades A18 a A22 foram registradas. Na v3.5, foram incorporadas as fases Backups e Meia-noite e a tela de fim de jogo (RF33), sem alterar os IDs existentes.
 ## Crítica da v1 (Prompt 2B)
 
 **1. Requisitos ambíguos ou não testáveis**
-
 1. RF01: "texto de abertura não vazio" e "prompt contém o diretório" eram fracos, porque qualquer texto passaria. → Texto de abertura e formato do prompt foram definidos (`estagiario@servidor:<dir>$`).
 2. RF02: "seguido de uma descrição" não define o formato. → Uma linha por comando, no formato `<comando> - <descrição>`.
 3. RF04/RF05: "ordem alfabética" e "listar" não diziam o separador nem como ordenar maiúsculas e pontos. → Um item por linha, ordenado pelo nome em minúsculas, sem `.` e `..`.
@@ -19,24 +17,22 @@ Etapa 2 do T3. A v1 foi gerada pela IA com o Prompt 2A e criticada pela própria
 2. RF21 fazia duas coisas: normalizar a senha e trocar de fase. → Dividido em RF20 (normalização) e RF21 (troca de fase).
 
 **3. Comportamentos do escopo que ficaram sem RF**
-
 1. `cat` de arquivo oculto: a fase 2 depende de ler um arquivo oculto e nenhum RF garantia isso. → Incluído no RF09.
 2. `cat` e `grep` com caminho (ex.: `grep senha /var/log/sistema.log`, usado na demonstração). → Incluído no RF09 e no RF11.
 3. `cd` para pasta oculta: a fase 3 pode usar uma. → Incluído no RF06.
-4. A troca de fase precisa garantir que os arquivos da fase anterior somem. → Incluído no RF21.
+4. A troca de fase precisa garantir que os arquivos da fase anterior sumam. → Incluído no RF21.
 5. Mensagens em português (D5) não é um comportamento isolado: vale para todos os textos definidos nos critérios.
+6. A vitória passou a incluir uma tela de fim de jogo, além da mensagem no terminal. → Incluído no RF33.
 
 **4. Requisitos grandes demais para 3 dias**
 
 1. Nenhum requisito é grande sozinho, mas 24 é muito para 3 dias. A solução é dar prioridade, e não cortar agora (ver "Prioridade para o prazo" no fim).
 2. RF24 (histórico com setas) é o mais arriscado, porque mexe com eventos de teclado. Fica como o primeiro a ser cortado se faltar tempo.
-
 ## Fase de teste usada nos critérios
 
 Os nomes reais de arquivos e senhas só serão definidos na Etapa 4 (pendência P2 do escopo). Por isso, os critérios usam estas **fases de teste fictícias**, que também serão usadas nos testes automatizados.
 
 **FT1** (diretório inicial `/home/estagiario`; abertura `Você está preso no servidor.`; senha `capivara`; dica `Leia o LEIA-ME.`):
-
 ```text
 /
 └── home/
@@ -50,11 +46,8 @@ Os nomes reais de arquivos e senhas só serão definidos na Etapa 4 (pendência 
         └── .backup/
             └── parte.txt    "fragmento: 42"
 ```
-
 **FT2** (última fase; diretório inicial `/home/admin`; abertura `Fase 2: a sala do admin.`; senha `tatu`; dica `Leia o fim.`): só tem o arquivo `/home/admin/fim.txt` com o texto `Quase lá.`
-
 ## Requisitos
-
 | ID | Requisito funcional | Critério de aceitação (estado inicial → ação → resultado esperado) |
 | --- | --- | --- |
 | RF01 (alterado) | Quando o jogo é iniciado, o sistema deve exibir a mensagem de abertura da primeira fase e um prompt no formato `estagiario@servidor:<diretório atual>$`. | Estado: jogo criado com FT1. Ação: iniciar. Esperado: a saída é `Você está preso no servidor.`; o prompt é exatamente `estagiario@servidor:/home/estagiario$`. |
@@ -79,7 +72,7 @@ Os nomes reais de arquivos e senhas só serão definidos na Etapa 4 (pendência 
 | RF20 (alterado: dividido do antigo RF21) | Quando o jogador digita `unlock <senha>`, o sistema deve comparar a senha sem diferenciar maiúsculas e ignorando espaços nas pontas (D1, D8). | Estado: FT1. `unlock CapiVara` → aceita. Em um jogo novo, `unlock    capivara   ` → aceita. Em um jogo novo, `unlock capi vara` → recusa (RF22). |
 | RF21 (alterado na v3) | Quando a senha correta é digitada numa fase que não é a última, o sistema deve exibir `Senha correta! Indo para a fase <n>.`, seguido da mensagem de abertura da nova fase (A10), e carregar a próxima fase, com seu sistema de arquivos, diretório inicial e dica. | Estado: FT1 → FT2, em `/home/estagiario/docs`. `unlock capivara` → saída `Senha correta! Indo para a fase 2.` e, na linha seguinte, `Fase 2: a sala do admin.`; `pwd` → `/home/admin`; `ls` → `fim.txt`; `hint` → `Leia o fim.`; `cat /home/estagiario/LEIA-ME.txt` → erro de arquivo não encontrado. |
 | RF22 (alterado) | Quando o jogador digita `unlock` com uma senha errada, o sistema deve exibir `unlock: senha incorreta` e permanecer na mesma fase, sem limite de tentativas. | Estado: FT1. `unlock tatu` 10 vezes → 10 vezes `unlock: senha incorreta`; o jogo continua na FT1; em seguida, `unlock capivara` funciona. |
-| RF23 (alterado) | Quando a senha correta da última fase é digitada, o sistema deve exibir `Parabéns! Você escapou do servidor.` no próprio terminal (D4). | Estado: FT2 como última fase. `unlock tatu` → saída contém `Parabéns! Você escapou do servidor.` (O que acontece depois: ver A4.) |
+| RF23 (alterado) | Quando a senha correta da última fase é digitada, o sistema deve exibir `Parabéns! Você escapou do servidor.` no próprio terminal (D4). | Estado: última fase. `unlock <senha correta>` → saída contém `Parabéns! Você escapou do servidor.` e o estado passa a indicar que o jogo foi vencido. A interface então atende ao RF33. |
 | RF24 (alterado na v3) | Quando o jogador aperta ↑ ou ↓ no campo de entrada, o sistema deve navegar pelos comandos já digitados, inclusive os que deram erro, mas sem as entradas vazias (D2, A7). | Teste automático da função de histórico, com as entradas `ls`, `""` (vazia) e `pwd`, nessa ordem: ↑ → `pwd`; ↑ → `ls`; ↑ de novo → continua `ls`; ↓ → `pwd`; ↓ → campo vazio. Teste manual das teclas no navegador. |
 | RF25 (novo) | Quando o jogador digita `cd` sem argumento, o sistema deve voltar ao diretório inicial da fase atual (A1). | Estado: FT1, em `/home/admin`. `cd` → `pwd` mostra `/home/estagiario`, sem erro. |
 | RF26 (novo) | Quando o `grep` não encontra nenhuma linha com a palavra, o sistema deve exibir `grep: nenhuma linha encontrada` (A2). | Estado: `/home/estagiario`. `grep tatu docs/log.txt` → saída `grep: nenhuma linha encontrada`. |
@@ -89,40 +82,36 @@ Os nomes reais de arquivos e senhas só serão definidos na Etapa 4 (pendência 
 | RF30 (novo na v3.1) | Quando o jogador digita `ls <caminho>` ou `ls -a <caminho>` com um arquivo existente, o sistema deve exibir o nome real desse arquivo, como no Linux (A11). | Estado: `/home/estagiario`. `ls LEIA-ME.txt` → `LEIA-ME.txt`. `ls leia-me.txt` → `LEIA-ME.txt`. `ls -a docs/log.txt` → `log.txt`. `pwd` continua `/home/estagiario`. |
 | RF31 (novo na v3.2) | Quando o jogador digita `ls` com uma opção que começa com `-` e contém a letra `a`, maiúscula ou minúscula (ex.: `-la`, `-al`, `-A`), o sistema deve tratá-la como `-a`; as demais opções são ignoradas (A12, A14). | Estado: `/home/estagiario`. `ls -la`, `ls -al`, `ls -A` e `LS -LA` → `.segredo.txt`, `docs/` e `LEIA-ME.txt`. `ls -l` → `docs/` e `LEIA-ME.txt`, sem erro. |
 | RF32 (novo na v3.3) | Quando a abertura ou a dica de uma fase tem várias linhas, o sistema deve exibi-las como linhas separadas, como faz o `cat` (A15). | Estado: fase cuja abertura é `linha 1\nlinha 2`. Ao iniciar o jogo, ou ao entrar nessa fase pelo `unlock`, a saída tem as 2 linhas separadas. O mesmo vale para o `hint` com uma dica de 2 linhas. |
-
+| RF33 (novo na v3.5) | Quando o jogador conclui a última fase, a interface deve exibir a tela de fim de jogo, desativar o campo de entrada e oferecer um botão para iniciar uma nova partida. | Estado: jogo concluído na última fase. Ação: digitar a senha correta. Esperado: depois da mensagem de vitória no terminal, a interface exibe o banner `FIM DE JOGO`, informa que as 5 fases foram resolvidas, mostra o botão `Jogar de novo` e desativa o campo de entrada. Ao clicar no botão, a página é recarregada e o jogo recomeça na fase 1. |
 ## Prioridade para o prazo (3 dias)
 
-- **Obrigatórios (sem eles, a demonstração não funciona):** RF01, RF03 a RF11, RF15, RF19 a RF23.
+- **Obrigatórios (sem eles, a demonstração não funciona):** RF01, RF03 a RF11, RF15, RF19 a RF23 e RF33.
 - **Importantes, mas simples:** RF02, RF12, RF13, RF14, RF16, RF17, RF18 e RF25 a RF32.
 - **Primeiro a cortar se faltar tempo:** RF24 (histórico com setas).
-
 ## Excluídos do escopo
 
 Não foram criados requisitos para estes itens, conforme a seção 6 do escopo:
-
 - Pipes (`|`), `find` e permissões: complexidade alta para o prazo.
 - Criar, editar ou apagar arquivos (`touch`, `rm`, `mkdir`): o sistema é só de leitura. Se digitados, caem no RF15 (comando não encontrado).
 - Salvar progresso: recarregar a página reinicia o jogo.
 - Versão para celular: foco em desktop.
 - Senhas aleatórias, limite de tentativas, placar e tempo: não essenciais para a V1.
 - Autocompletar com Tab: fica para uma V2.
-- Comando para reiniciar o jogo (A4): para jogar de novo, basta recarregar a página.
-
+- Comando para reiniciar o jogo: para jogar de novo, o botão da tela de fim recarrega a página (RF33).
 ## Ambiguidades e decisões da equipe
 
 A equipe seguiu a recomendação da IA em todas as respostas.
-
 | # | Ambiguidade | Decisão | Onde entrou |
 | --- | --- | --- | --- |
 | A1 | O que faz `cd` sem argumento? | Volta ao diretório inicial da fase. | RF25 |
 | A2 | `grep` sem nenhuma linha encontrada mostra o quê? | `grep: nenhuma linha encontrada`. | RF26 |
 | A3 | Nomes de arquivos e pastas diferenciam maiúsculas? | Não. | RF28 |
-| A4 | Existe comando para reiniciar depois da vitória? | Não; recarregar a página reinicia. | Excluídos do escopo |
+| A4 | Existe comando para reiniciar depois da vitória? | Não; o botão da tela de fim recarrega a página. | RF33 |
 | A5 | O que fazer com argumentos a mais? | Ignorar. | RF29 |
 | A6 | `ls` aceita um caminho? | Sim. | RF27 |
 | A7 | O que entra no histórico das setas? | Todos os comandos, menos as entradas vazias. | RF24 |
 | A8 | Os textos exatos das mensagens e o formato do prompt estão aprovados? | **Pendente:** a equipe ainda vai revisar os textos. | — |
-| A9 | "Tela de vitória" no escopo contradiz D4. | Escopo corrigido para "mensagem de vitória no terminal". | docs/01-escopo.md |
+| A9 | "Tela de vitória" no escopo contradiz D4. | Escopo corrigido para mensagem de vitória no terminal e tela de fim separada. | docs/01-escopo.md, RF23 e RF33 |
 | A10 | Ao passar de fase, aparece a abertura da nova fase? | Sim. | RF21 |
 | A11 | O que faz `ls` com o caminho de um arquivo? (encontrada na revisão da Etapa 4A, registro R04) | Mostra o nome real do arquivo, como no Linux. | RF30 |
 | A12 | `ls -la` (forma comum em tutoriais) mostra os ocultos? (encontrada na Etapa 4B, registro R05) | Sim: qualquer opção com `-` que contenha `a` vale como `-a`; as outras são ignoradas. | RF31 |
@@ -136,3 +125,4 @@ A equipe seguiu a recomendação da IA em todas as respostas.
 | A20 | `/home/admin` reaparece nas fases 2 e 3 com outros arquivos; isso confunde? (Etapa 4D, R07) | **Pendente.** Recomendação da IA: manter; a abertura de cada fase avisa a mudança. | `src/levels.js` |
 | A21 | O histórico guarda a linha como foi digitada e repete comandos iguais? (Etapa 4E, R08) | **Pendente.** Recomendação da IA: sim, como no bash sem configuração. | RF24 |
 | A22 | Publicar no GitHub Pages? O build atual usa caminhos absolutos (`/assets/`), que quebram num subcaminho. (Etapa 4E, R08) | **Pendente.** Se sim, o script `build` vira `vite build --base=./`. | `package.json` |
+| A23 | O que deve aparecer depois que a última fase for concluída? | A interface mostra a tela `FIM DE JOGO`, desativa a entrada e oferece o botão `Jogar de novo`, que recarrega a página. | RF33, `src/ui.js` e `src/mensagens.js` |

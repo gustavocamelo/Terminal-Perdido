@@ -78,3 +78,25 @@ body {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Acrescentar ao FINAL do style.css: visual da tela de fim de jogo. */
+.linha.fim {
+  white-space: pre;      /* mantém os espaços que centralizam o banner */
+  font-weight: bold;
+}
+
+.reiniciar {
+  margin-top: 0.75rem;
+  padding: 0.4rem 1rem;
+  font: inherit;         /* mesma fonte monoespaçada do terminal */
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+
+.reiniciar:hover,
+.reiniciar:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

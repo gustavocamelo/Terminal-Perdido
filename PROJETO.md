@@ -1,10 +1,10 @@
 # PROJETO.md — Terminal Perdido
 
-Documento de arquitetura (Etapa 3 do T3), gerado pela IA com o Prompt 3 a partir de `docs/01-escopo.md` e `docs/02-requisitos.md` v3 (registro R03). **Deve ser colado no início de toda conversa com IA nas etapas seguintes.** Qualquer mudança de assinatura ou contrato precisa ser feita primeiro aqui e registrada no histórico (fim do arquivo).
+Documento de arquitetura (Etapa 3 do T3), gerado pela IA com o Prompt 3 a partir de `docs/01-escopo.md` e `docs/02-requisitos.md` v3 (registro R03), atualizado para refletir os requisitos atuais. **Deve ser colado no início de toda conversa com IA nas etapas seguintes.** Qualquer mudança de assinatura ou contrato precisa ser feita primeiro aqui e registrada no histórico (fim do arquivo).
 
 ## 1. Visão geral
 
-Terminal Perdido é um jogo escape room que roda só no navegador e imita um terminal Linux, com 3 fases e um sistema de arquivos fictício somente leitura. Toda a lógica (sistema de arquivos, parser, comandos, fases e histórico) fica em módulos JavaScript puros, sem acesso ao DOM, testados com Vitest no Node. Um único módulo (`ui.js`) liga essa lógica à página, sempre escrevendo a saída com `textContent`.
+Terminal Perdido é um jogo escape room que roda só no navegador e imita um terminal Linux, com 5 fases e um sistema de arquivos fictício somente leitura. Toda a lógica (sistema de arquivos, parser, comandos, fases e histórico) fica em módulos JavaScript puros, sem acesso ao DOM, testados com Vitest no Node. Um único módulo (`ui.js`) liga essa lógica à página, sempre escrevendo a saída com `textContent`.
 
 ## 2. Tecnologias e versões
 
@@ -36,7 +36,7 @@ terminal-perdido/
 │   ├── vfs.js            sistema de arquivos virtual (caminhos, listagem)
 │   ├── historico.js      histórico das setas ↑/↓
 │   ├── mensagens.js      TODOS os textos exibidos ao jogador
-│   └── levels.js         conteúdo das 3 fases (Etapa 4D)
+│   └── levels.js         conteúdo das 5 fases (Etapa 4D e ampliações)
 ├── tests/
 │   ├── fixtures.js       fases de teste FT1 e FT2 (de docs/02-requisitos.md)
 │   ├── vfs.test.js
@@ -68,6 +68,9 @@ MSG.grepVazio                   // "grep: nenhuma linha encontrada"
 MSG.senhaIncorreta              // "unlock: senha incorreta"
 MSG.senhaCorreta(n)             // "Senha correta! Indo para a fase 2."
 MSG.vitoria                     // "Parabéns! Você escapou do servidor."
+MSG.fim(n)                       // linhas do banner FIM DE JOGO e resumo das n fases concluídas
+MSG.jogarDeNovo                 // "Jogar de novo"
+MSG.fimDeJogo                   // placeholder do campo desativado
 MSG.prompt(dir)                 // "estagiario@servidor:/home/estagiario$"
 MSG.descricao.ls                // "lista os arquivos (use -a para ver os ocultos)"; uma por comando, usada pelo help (A13)
 ```
@@ -163,9 +166,9 @@ proximo(h: Historico) → { historico: Historico, texto: string }   // ↓; depo
 
 ### `src/levels.js`
 
-- **Responsabilidade:** conteúdo das 3 fases reais (Etapa 4D, pendência P2).
-- **Exporta:** `FASES: Fase[]` (3 itens).
-- **Depende de:** nada (só dados). **RFs:** conteúdo usado por RF01, RF19–RF23.
+- **Responsabilidade:** conteúdo das 5 fases reais: Login, Rastros, Root, Backups e Meia-noite.
+- **Exporta:** `FASES: Fase[]` (5 itens).
+- **Depende de:** nada (só dados). **RFs:** conteúdo usado por RF01, RF19–RF23 e RF33.
 
 ### `src/ui.js`
 
@@ -175,10 +178,11 @@ proximo(h: Historico) → { historico: Historico, texto: string }   // ↓; depo
 ```js
 iniciarUI(doc: Document, fases: Fase[]) → void
 // procura #saida, #prompt e #entrada no doc; chama criarJogo; mostra a abertura;
-// trata Enter (executar), ↑/↓ (historico), clique na página (foco no input).
+// trata Enter (executar), ↑/↓ (historico), clique na página (foco no input);
+// depois da vitória, mostra a tela de fim e oferece reiniciar.
 ```
 
-- **Regras:** cada linha de saída vira um `<div>` com `textContent` (NUNCA `innerHTML`); a linha digitada é ecoada como `prompt + " " + linha`; `limpar: true` esvazia `#saida`; rola até o fim após cada comando.
+- **Regras:** cada linha de saída vira um `<div>` com `textContent` (NUNCA `innerHTML`); a linha digitada é ecoada como `prompt + " " + linha`; `limpar: true` esvazia `#saida`; rola até o fim após cada comando. Quando `estado.venceu` passa a `true`, mostra as linhas de `MSG.fim(estado.fases.length)`, desativa `#entrada`, altera seu placeholder para `MSG.fimDeJogo` e cria o botão `MSG.jogarDeNovo`, que recarrega a página.
 - **Depende de:** `game.js`, `historico.js`. **RFs:** RF01, RF14, RF24 (parte manual) e a exibição de todos.
 
 ### `src/main.js`
@@ -222,10 +226,10 @@ iniciarUI(document, FASES);
 
 Regra: `diretorioInicial` precisa existir em `raiz` (testado em `levels.test.js`).
 
-**`Estado`** — nunca é alterado; cada comando devolve um novo.
+**`Estado`** — nunca é alterado; cada comando devolve um novo. O campo `venceu` passa a `true` quando a senha correta da última fase é informada.
 
 ```json
-{ "fases": ["Fase", "Fase", "Fase"], "indiceFase": 0, "diretorio": "/home/estagiario", "venceu": false }
+{ "fases": ["Fase", "Fase", "Fase", "Fase", "Fase"], "indiceFase": 0, "diretorio": "/home/estagiario", "venceu": false }
 ```
 
 **`Resultado`** — o que todo comando e `executar` devolvem.
@@ -245,7 +249,7 @@ Regra: `diretorioInicial` precisa existir em `raiz` (testado em `levels.test.js`
 5. `game.js` procura `"cat"` em `TODOS_COMANDOS` (base + `hint` + `unlock`) e chama `executar(estado, args)`.
 6. `commands.js` usa `resolverCaminho(raiz da fase, estado.diretorio, "LEIA-ME.txt")`, confere que é arquivo e devolve `{ saida: ["Bem-vindo ao servidor."], novoEstado: estado, limpar: false }`.
 7. `ui.js` recebe o `Resultado`: se `limpar`, esvazia `#saida`; senão, cria um `<div>` com `textContent` por linha de `saida`.
-8. `ui.js` guarda `novoEstado`, atualiza `#prompt` com `prompt(novoEstado)`, limpa o campo e rola até o fim.
+8. `ui.js` guarda `novoEstado`, atualiza `#prompt` com `prompt(novoEstado)`, limpa o campo e rola até o fim. Se `novoEstado.venceu` for `true`, chama `mostrarFim()`: exibe o banner de fim de jogo, desativa a entrada e adiciona o botão que recarrega a página.
 
 ## 7. Ordem de implementação
 
@@ -254,7 +258,7 @@ Regra: `diretorioInicial` precisa existir em `raiz` (testado em `levels.test.js`
 | 1 | 4A | `mensagens.js`, `vfs.js`, `tests/fixtures.js`, `tests/vfs.test.js` | Tudo depende do sistema de arquivos; `fixtures.js` serve a todos os testes. |
 | 2 | 4B | `parser.js`, `commands.js` + testes | Dependem só do vfs. |
 | 3 | 4C | `game.js` + teste | Junta parser e comandos; testado com FT1 e FT2. |
-| 4 | 4D | `levels.js` + `levels.test.js` | Conteúdo real; só faz sentido com o motor pronto. |
+| 4 | 4D | `levels.js` + `levels.test.js` | Conteúdo das fases reais; só faz sentido com o motor pronto. As fases Backups e Meia-noite foram acrescentadas depois, mantendo o mesmo contrato. |
 | 5 | 4E | `historico.js`, `ui.js`, `main.js`, `index.html`, `style.css` | A tela é a última camada; o resto já está testado. |
 
 Os passos 4 e 5 podem ser feitos em paralelo por pessoas diferentes, porque dependem só do contrato `Fase` e das assinaturas de `game.js`.
@@ -283,13 +287,14 @@ Os passos 4 e 5 podem ser feitos em paralelo por pessoas diferentes, porque depe
 
 **Outras decisões:**
 
-- **D-ARQ-1. Lógica pura separada da tela.** Só `ui.js` toca no DOM. Isso permite testar RF01–RF29 no Node (exceto a parte visual de RF14 e RF24). Alternativa descartada: lógica dentro dos eventos da página, mais rápida de escrever e quase impossível de testar.
+- **D-ARQ-1. Lógica pura separada da tela.** Só `ui.js` toca no DOM. Isso permite testar a lógica dos requisitos no Node; os comportamentos que dependem do DOM, como a tela de fim (RF33), precisam de verificação na interface. Alternativa descartada: lógica dentro dos eventos da página, mais rápida de escrever e quase impossível de testar.
 - **D-ARQ-2. Comandos como funções puras `(estado, args) → Resultado`.** Um teste é só "estado + entrada → saída esperada", igual aos critérios de aceitação.
 - **D-ARQ-3. Fases carregadas dentro do `Estado`.** O jogo pode ser criado com as fases de teste (FT1/FT2) ou com as reais (`FASES`), sem mudar código.
 - **D-ARQ-4. Textos centralizados em `mensagens.js`.** Os testes comparam com `MSG`, então trocar um texto (pendência A8) não quebra os testes.
 - **D-ARQ-5. `help`, `hint` e `unlock` ficam em `game.js`.** `help` precisa conhecer os 9 comandos, e `hint`/`unlock` precisam das fases. Se ficassem em `commands.js`, ele teria que importar `game.js`, que já importa `commands.js` (import circular). Solução: `commands.js` tem só os 6 comandos de terminal, e `game.js` monta `TODOS_COMANDOS = { ...COMANDOS, help, hint, unlock }`. Problema encontrado na própria revisão da IA: a primeira redação desta seção colocava `help` em `commands.js` e se contradizia.
 - **D-ARQ-6. Sem jsdom.** RF14 e RF24 têm a lógica testada no Node (`limpar` e `historico.js`) e as teclas testadas manualmente. Economiza uma dependência e configuração.
 - **D-ARQ-7 (proposta pela IA, confirmada pela equipe).** Depois da vitória, os comandos de terminal continuam funcionando na última fase e `unlock` responde `MSG.vitoria` de novo, com qualquer senha ou sem senha (A16). O escopo não definiu esse comportamento (A4 só decidiu que não existe "reiniciar").
+- **D-ARQ-8. Tela de fim de jogo na interface.** A lógica (`game.js`) continua sinalizando a vitória por `estado.venceu` e pela mensagem `MSG.vitoria`. A interface (`ui.js`) é responsável por mostrar o banner `MSG.fim(n)`, desativar o campo de entrada e apresentar o botão `Jogar de novo`, que recarrega a página. Assim, a apresentação visual do fim permanece fora do motor do jogo (RF33).
 
 ## Histórico de mudanças
 
@@ -301,3 +306,4 @@ Os passos 4 e 5 podem ser feitos em paralelo por pessoas diferentes, porque depe
 | v1.3 | 2026-12-16 | `ls -la` e `ls -A` valem como `ls -a` (RF31, A12 e A14); descrições do `help` continuam em `commands.js` até a revisão dos textos (A13) | R05 |
 | v1.4 | 2026-12-16 | Abertura e dica divididas em linhas por `game.js` (RF32, A15); D-ARQ-7 vale para qualquer `unlock` (A16) | R06 |
 | v1.5 | 2026-12-17 | Descrições do `help` movidas para `MSG.descricao`; `COMANDOS` e `TODOS_COMANDOS` mantêm o campo `descricao`, agora lido de `MSG` (A13). `levels.js` e a interface (4D e 4E) seguem o contrato sem mudanças | R07, R08 |
+| v1.6 | 2026-12-17 | `FASES` passa a conter cinco fases (Backups e Meia-noite acrescentadas); `ui.js` mostra a tela de fim, desativa a entrada e oferece o botão `Jogar de novo` (RF33) | Ampliação das fases e da interface |

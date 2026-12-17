@@ -62,13 +62,15 @@ const CASOS = [
   caso("T35", "RF30", "fronteira", "FT1, /home/estagiario", [], "ls leia-me.txt", "LEIA-ME.txt", saidaJunta),
   caso("T36", "RF31", "fronteira", "FT1, /home/estagiario", [], "LS -LA", ".segredo.txt / docs/ / LEIA-ME.txt", saidaJunta),
   caso("T37", "RF32", "típico", "fase com abertura \"linha 1\\nlinha 2\"", [], null, "2 linhas: linha 1 | linha 2"),
-  caso("T38", "RF21–RF23", "típico", "fases reais (src/levels.js)", ["(solução das 3 fases, 20 comandos)"], "unlock liberdade", "Parabéns! Você escapou do servidor.", saidaJunta),
+  caso("T38", "RF21–RF23", "típico", "fases reais (src/levels.js)", ["(solução das 5 fases, 30 comandos)"], "unlock meianoite", "Parabéns! Você escapou do servidor.", saidaJunta),
 ];
 
 const SOLUCAO_REAL = ["help", "ls", "cat LEIA-ME.txt", "cd /home/admin", "ls", "cat bilhete.txt", "unlock girassol",
   "ls", "ls -a", "cat .anotacoes", "grep CHAVE /var/log/sistema.log", "unlock pinguim",
   "cat instrucoes.txt", "ls /etc", "cat /etc/fragmento1.txt", "cd /home/admin", "ls", "ls -a", "cat .fragmento2.txt",
-  "grep FRAGMENTO /var/log/acessos.log"];
+  "grep FRAGMENTO /var/log/acessos.log", "unlock liberdade",
+  "cat LEIA-ME.txt", "grep OK inventario.txt", "cd fev", "ls -a", "cat .chave.txt", "unlock tartaruga",
+  "ls -a", "cat .aviso", "grep 23:59 /var/log/desligamento.log"];
 
 function observar(c) {
   if (c.id === "T01") {
