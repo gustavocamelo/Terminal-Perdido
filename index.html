@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terminal Perdido</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="terminal">
+      <h1 class="so-leitor">Terminal Perdido: jogo escape room de terminal</h1>
+      <!-- role="log": leitores de tela anunciam as linhas novas da saída. -->
+      <div id="saida" role="log" aria-live="polite"></div>
+      <div class="linha-entrada">
+        <!-- O próprio prompt é o rótulo do campo de entrada. -->
+        <label id="prompt" for="entrada"></label>
+        <input
+          id="entrada"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+      </div>
+      <noscript>Este jogo precisa de JavaScript ativado no navegador.</noscript>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

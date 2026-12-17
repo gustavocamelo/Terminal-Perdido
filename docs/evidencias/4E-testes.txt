@@ -1,0 +1,100 @@
+Etapa 4E — evidências de verificação (executadas pela IA em 2026-12-17)
+
+== 1. npm test ==
+ ✓ tests/historico.test.js > criarHistorico > RF24: começa vazio 3ms
+ ✓ tests/historico.test.js > critério do RF24 > RF24: ls, vazio e pwd → ↑ pwd, ↑ ls, ↑ ls, ↓ pwd, ↓ campo vazio 0ms
+ ✓ tests/historico.test.js > critério do RF24 > RF24: entradas vazias e só com espaços não entram 0ms
+ ✓ tests/historico.test.js > critério do RF24 > RF24: comandos que deram erro também entram 0ms
+ ✓ tests/historico.test.js > critério do RF24 > RF24: guarda a linha como foi digitada, com maiúsculas 0ms
+ ✓ tests/historico.test.js > fronteiras > RF24: ↑ e ↓ com o histórico vazio deixam o campo vazio 0ms
+ ✓ tests/historico.test.js > fronteiras > RF24: ↓ sem ter apertado ↑ deixa o campo vazio e não sai do fim 0ms
+ ✓ tests/historico.test.js > fronteiras > RF24: ↓ depois do fim continua no campo vazio 0ms
+ ✓ tests/historico.test.js > fronteiras > RF24: um comando novo depois de navegar vai para o fim, e ↑ começa por ele 0ms
+ ✓ tests/historico.test.js > fronteiras > RF24: entrada vazia depois de navegar volta a posição para o fim 0ms
+ ✓ tests/historico.test.js > fronteiras > RF24: o mesmo comando repetido entra duas vezes, como no bash sem configuração 0ms
+ ✓ tests/historico.test.js > imutabilidade > RF24: adicionar, anterior e proximo não alteram o histórico recebido 0ms
+ Test Files  6 passed (6)
+      Tests  179 passed (179)
+
+== 2. npm run build ==
+dist/index.html                 1.03 kB │ gzip: 0.55 kB
+dist/assets/index-D15WWAM6.css  0.85 kB │ gzip: 0.48 kB
+dist/assets/index-CSYPCxy3.js   9.64 kB │ gzip: 3.96 kB
+
+✓ built in 95ms
+
+== 3. Busca por innerHTML/outerHTML/insertAdjacentHTML/eval/new Function/document.write em src/ ==
+src/ui.js:2:// Segurança: o texto vai para a tela só com textContent, nunca com innerHTML.
+(a única ocorrência é o comentário de ui.js que proíbe innerHTML)
+
+== 4. Teste no navegador real (script docs/evidencias/4E-teste-navegador.mjs, Chrome headless, servidor npm run preview) ==
+1ª execução: 20 OK, 1 FALHA ('rolou até o fim depois do comando'; diagnóstico no R08). Abaixo, a execução depois da correção:
+
+Navegador: Chrome/159.0.8154.60 (headless)
+URL: http://localhost:4173/
+
+OK    RF01: abertura com 3 linhas ao abrir a página
+      esperado:  3
+      observado: 3
+OK    RF01: prompt inicial
+      esperado:  "estagiario@servidor:/home/estagiario$"
+      observado: "estagiario@servidor:/home/estagiario$"
+OK    foco já no campo ao abrir a página
+      esperado:  "entrada"
+      observado: "entrada"
+OK    eco da linha digitada com o prompt
+      esperado:  true
+      observado: true
+OK    RF22: senha errada na tela
+      esperado:  true
+      observado: true
+OK    RF21: troca para a fase 3
+      esperado:  true
+      observado: true
+OK    RF11: grep do 3º fragmento na tela
+      esperado:  "[11:51] FRAGMENTO 3/3: de"
+      observado: "[11:51] FRAGMENTO 3/3: de"
+OK    RF23: vitória como última linha
+      esperado:  "Parabéns! Você escapou do servidor."
+      observado: "Parabéns! Você escapou do servidor."
+OK    campo limpo depois do Enter
+      esperado:  ""
+      observado: ""
+OK    rolou até o fim depois do comando
+      esperado:  true
+      observado: true
+OK    RF14: clear apaga as 10 linhas da saída, inclusive o eco
+      esperado:  0
+      observado: 0
+OK    RF14: prompt continua em /home/admin
+      esperado:  "estagiario@servidor:/home/admin$"
+      observado: "estagiario@servidor:/home/admin$"
+OK    RF14: pwd depois do clear
+      esperado:  "/home/admin"
+      observado: "/home/admin"
+OK    RF14: clear não apaga o histórico (↑↑ mostra clear)
+      esperado:  "clear"
+      observado: "clear"
+OK    RF24: ↑ ↑ ↑ ↓ ↓ com ls, vazio e pwd
+      esperado:  ["pwd","ls","ls","pwd",""]
+      observado: ["pwd","ls","ls","pwd",""]
+OK    RF18: Enter vazio só ecoa o prompt, sem erro
+      esperado:  [true,false]
+      observado: [true,false]
+OK    RF24: cursor no fim do texto trazido pela ↑
+      esperado:  3
+      observado: 3
+OK    segurança: HTML digitado não vira elemento
+      esperado:  0
+      observado: 0
+OK    segurança: aparece como texto na mensagem de erro
+      esperado:  true
+      observado: true
+OK    clique na página devolve o foco ao campo
+      esperado:  "entrada"
+      observado: "entrada"
+OK    nenhum erro no console nem diálogo aberto
+      esperado:  []
+      observado: []
+
+21 verificações OK, 0 falhas

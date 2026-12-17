@@ -1,0 +1,80 @@
+/* Visual de terminal. Fonte monospace do sistema: sem arquivo de fonte e sem licença extra. */
+
+:root {
+  --fundo: #0d1117;
+  --texto: #e6edf3; /* contraste de 16,0:1 com o fundo (WCAG AA pede 4,5:1) */
+  --prompt: #3fb950; /* contraste de 7,4:1 */
+  --eco: #9da7b3; /* contraste de 7,8:1 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+#terminal {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  min-height: 100vh;
+  cursor: text;
+}
+
+/* Mantém os espaços do texto (colunas dos logs) e quebra linhas longas. */
+.linha {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.eco {
+  color: var(--eco);
+  margin-top: 0.35rem;
+}
+
+.linha-entrada {
+  display: flex;
+  gap: 0.6ch;
+  margin-top: 0.35rem;
+}
+
+#prompt {
+  color: var(--prompt);
+  white-space: nowrap;
+}
+
+#entrada {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--texto);
+  font: inherit;
+  caret-color: var(--prompt);
+  padding: 0;
+}
+
+/* O contorno padrão foi tirado do campo; o sublinhado mostra onde está o foco. */
+#entrada:focus {
+  outline: none;
+  border-bottom: 2px solid var(--prompt);
+}
+
+/* Visível só para leitores de tela. */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
