@@ -1,0 +1,94 @@
+Etapa 4C — sessão de roteiro do motor do jogo (fases de teste FT1 → FT2)
+Executada pela IA (Claude Opus 5.5) em 2026-12-16, por script com roteiro fixo, NÃO digitada pela equipe.
+Objetivo: conferir de ponta a ponta help, hint, unlock (uso, senha errada, maiúsculas), troca de fase,
+cd sem argumento na fase 2, comando desconhecido, linha vazia e o comportamento depois da vitória (D-ARQ-7, A16).
+Linhas '[estado]' são anotações do script, não saída do jogo.
+Resultado: todas as saídas conferem com o PROJETO.md v1.4; nenhuma divergência encontrada.
+
+Você está preso no servidor.
+estagiario@servidor:/home/estagiario$ help
+ls - lista os arquivos (use -a para ver os ocultos)
+cd - entra em um diretório
+pwd - mostra o diretório atual
+cat - mostra o conteúdo de um arquivo
+grep - procura uma palavra dentro de um arquivo
+clear - limpa a tela
+help - mostra esta lista de comandos
+hint - mostra uma dica da fase atual
+unlock - tenta a senha para passar de fase
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario$ hint
+Leia o LEIA-ME.
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario$ ls
+docs/
+LEIA-ME.txt
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario$ ls -a
+.segredo.txt
+docs/
+LEIA-ME.txt
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario$ cat .segredo.txt
+A palavra é capivara.
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario$ cd docs
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario/docs$ ls
+log.txt
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario/docs$ grep senha log.txt
+SENHA: capivara
+senhas antigas apagadas
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario/docs$ cd ..
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario$ xyz
+xyz: comando não encontrado. Digite help para ver os comandos.
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario$ constructor
+constructor: comando não encontrado. Digite help para ver os comandos.
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario$ 
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario$ unlock
+uso: unlock <senha>
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario$ unlock tatu
+unlock: senha incorreta
+   [estado] fase 1 (FT1), venceu: false
+estagiario@servidor:/home/estagiario$ UNLOCK Capivara
+Senha correta! Indo para a fase 2.
+Fase 2: a sala do admin.
+   [estado] fase 2 (FT2), venceu: false
+estagiario@servidor:/home/admin$ pwd
+/home/admin
+   [estado] fase 2 (FT2), venceu: false
+estagiario@servidor:/home/admin$ ls
+fim.txt
+   [estado] fase 2 (FT2), venceu: false
+estagiario@servidor:/home/admin$ cd /
+   [estado] fase 2 (FT2), venceu: false
+estagiario@servidor:/$ cd
+   [estado] fase 2 (FT2), venceu: false
+estagiario@servidor:/home/admin$ cat fim.txt
+Quase lá.
+   [estado] fase 2 (FT2), venceu: false
+estagiario@servidor:/home/admin$ hint
+Leia o fim.
+   [estado] fase 2 (FT2), venceu: false
+estagiario@servidor:/home/admin$ unlock TATU
+Parabéns! Você escapou do servidor.
+   [estado] fase 2 (FT2), venceu: true
+estagiario@servidor:/home/admin$ ls
+fim.txt
+   [estado] fase 2 (FT2), venceu: true
+estagiario@servidor:/home/admin$ pwd
+/home/admin
+   [estado] fase 2 (FT2), venceu: true
+estagiario@servidor:/home/admin$ unlock qualquer
+Parabéns! Você escapou do servidor.
+   [estado] fase 2 (FT2), venceu: true
+estagiario@servidor:/home/admin$ unlock
+Parabéns! Você escapou do servidor.
+   [estado] fase 2 (FT2), venceu: true

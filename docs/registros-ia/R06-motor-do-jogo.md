@@ -150,7 +150,8 @@ function unlock(estado, args) {
 
     O mutante sobrevivente é **equivalente**: o parser já remove os espaços das pontas, então o `.trim()` do `unlock` nunca muda o resultado. Ele foi mantido porque é exatamente a fórmula do `PROJETO.md` e protege o `unlock` caso ele seja chamado sem o parser. Depois das mutações, o código foi restaurado e os 130 testes voltaram a passar.
   - Mini-terminal de apoio atualizado. A IA o testou com `help`, `unlock` sem senha, `unlock CapiVara`, `hint` na fase 2, `constructor`, vitória e `unlock` depois da vitória. Todas as saídas saíram como esperado.
-  - Verificação da equipe: [preencher — teste exploratório de Lucas no mini-terminal; decisões sobre A15, A16 e A17].
+  - Sessão de roteiro (executada pela IA, não pela equipe): depois da A15, a IA rodou por script um roteiro fixo de 26 comandos, de FT1 até a vitória em FT2. O roteiro cobriu `help`, `hint`, `ls -a`, `grep`, comando desconhecido, `constructor`, linha vazia, `unlock` sem senha, senha errada, `UNLOCK Capivara`, `cd` sem argumento na fase 2, e `ls`, `pwd` e `unlock` depois da vitória. Todas as saídas conferem com o `PROJETO.md` v1.4. Evidência: `docs/evidencias/4C-sessao-roteiro.txt`.
+  - Verificação da equipe: decisões sobre A15, A16 e A17 (ver abaixo). [pendente — teste exploratório da equipe no mini-terminal, como na 4B]
 
 ## Problemas encontrados / decisão
 
