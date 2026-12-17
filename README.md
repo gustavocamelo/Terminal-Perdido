@@ -29,7 +29,7 @@ O `npm install` baixa só ferramentas de desenvolvimento: Vite 8.4.4 e Vitest 5.
 | `npm run dev`     | Abre o servidor de desenvolvimento. Acesse o endereço mostrado no terminal (normalmente `http://localhost:5173/`). |
 | `npm run build`   | Gera a versão final em `dist/`.                                                                                    |
 | `npm run preview` | Serve a pasta `dist/` em `http://localhost:4173/`, para conferir a versão final.                                   |
-| `npm test`        | Roda os 206 testes automatizados.                                                                                  |
+| `npm test`        | Roda os 205 testes automatizados.                                                                                  |
 
 > A pasta `dist/` precisa ser servida por um servidor (como o `npm run preview`). Abrir `dist/index.html` direto do disco não funciona, porque o build usa caminhos absolutos (pendência A22).
 
@@ -130,8 +130,8 @@ O projeto foi desenvolvido com apoio de IA generativa (Claude Code com Claude Op
 ## Equipe
 
 | RA | Nome | Papel |
-|      |    | ----------------------------------------  |
-|858176| Gustavo Camelo | A: coordenação e documentação |
-|856527| Lucas Soares Nery Nobre | B: núcleo lógico (vfs, parser, comandos) |
-|832142|  Gustavo De Masi | C: motor do jogo e conteúdo das fases |
-|856384 e 856854| Bruno de Biase Deo e Gabriel Rocha| D: interface, testes, README e demo |
+| --- | --- | --- |
+| 858176 | Gustavo Camelo | A: coordenação e documentação |
+| 856527 | Lucas Soares Nery Nobre | B: núcleo lógico (vfs, parser, comandos) |
+| 832142 | Gustavo De Masi | C: motor do jogo e conteúdo das fases |
+| 856384 e 856854 | Bruno de Biase Deo e Gabriel Rocha | D: interface, testes, README e demo |
