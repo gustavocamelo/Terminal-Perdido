@@ -38,7 +38,7 @@ Permitir que o jogador aprenda e pratique 8 comandos básicos de terminal (`ls`,
 | 2. Rastros | Achar a senha escondida nos registros do sistema | `ls -a`, `grep` (e revisão dos anteriores) | Um arquivo oculto do administrador indica qual palavra procurar num log muito grande |
 | 3. Root | Montar a senha final a partir de fragmentos | Todos, combinados | Três fragmentos da senha estão em pastas diferentes; um deles só aparece com `ls -a` e outro só com `grep` |
 
-Os nomes exatos de arquivos, os textos e as senhas serão definidos na Etapa 4 (`src/levels.js`).
+Os nomes exatos de arquivos, os textos e as senhas estão em `src/levels.js` (Etapa 4D); a sequência da solução está na seção 7.
 
 ## 5. Escopo da V1 (o que ENTRA)
 
@@ -67,32 +67,37 @@ Os nomes exatos de arquivos, os textos e as senhas serão definidos na Etapa 4 (
 
 ## 7. Demonstração-alvo
 
-Sequência a digitar na apresentação. Os nomes de arquivos e pastas abaixo são apenas EXEMPLOS: os reais, e as senhas, serão definidos na Etapa 4 (`src/levels.js`).
+Sequência a digitar na apresentação, com os nomes e senhas reais de `src/levels.js` (Etapa 4D, registro R07). A mesma sequência é testada automaticamente em `tests/levels.test.js`.
 
 ```text
 help                          → lista os comandos (prova o help)
 pwd                           → mostra /home/estagiario
-ls                            → lista os arquivos da pasta
-cat LEIA-ME.txt               → mostra a primeira pista
+ls                            → LEIA-ME.txt e tarefas.txt
+cat LEIA-ME.txt               → manda ir para /home/admin
 cd /home/admin                → navega até outra pasta
-cat bilhete.txt               → encontra a senha da fase 1
-unlock senha-errada           → mostra erro (tratamento de erro)
-unlock <senha-fase-1>         → passa para a fase 2
+cat bilhete.txt               → encontra a senha da fase 1 (girassol)
+unlock senha-errada           → unlock: senha incorreta (tratamento de erro)
+unlock girassol               → passa para a fase 2
 ls                            → não mostra o arquivo oculto
-ls -a                         → mostra o arquivo oculto
-cat .anotacoes                → indica a palavra a procurar
-grep <palavra> /var/log/sistema.log → encontra a senha da fase 2
-unlock <senha-fase-2>         → passa para a fase 3
+ls -a                         → mostra .anotacoes
+cat .anotacoes                → indica o log e a palavra CHAVE
+grep CHAVE /var/log/sistema.log → encontra a senha da fase 2 (pinguim)
+unlock pinguim                → passa para a fase 3, em /root
 hint                          → mostra a dica da fase 3
-(...) comandos para achar os 3 fragmentos
-unlock <senha-final>          → mensagem de vitória no terminal
+cat instrucoes.txt            → diz onde estão os 3 fragmentos
+cat /etc/fragmento1.txt       → fragmento 1: liber
+cd /home/admin                → pasta do 2º fragmento
+ls -a                         → mostra .fragmento2.txt
+cat .fragmento2.txt           → fragmento 2: da
+grep FRAGMENTO /var/log/acessos.log → fragmento 3: de
+unlock liberdade              → mensagem de vitória no terminal
 ```
 
 ## 8. Decisões pendentes
 
-**Ainda pendente:**
+**Ainda pendente:** nenhuma.
 
-- P2. Nomes de arquivos, textos das pistas e senhas de cada fase (previsto para a Etapa 4).
+- P2 (resolvida na Etapa 4D, registro R07). Nomes de arquivos, textos das pistas e senhas de cada fase: propostos pela IA em `src/levels.js` e revisados pela equipe.
 
 **Já decididas pela equipe:**
 

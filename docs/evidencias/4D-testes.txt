@@ -1,0 +1,176 @@
+
+ RUN  v5.1.2 E:/Usuários/Lucas S. N. Nobre/Terminal-Perdido
+
+ ✓ tests/parser.test.js > analisar > RF16: comando em maiúsculas ou misturado vira minúsculas 3ms
+ ✓ tests/parser.test.js > analisar > RF16: argumentos mantêm as maiúsculas digitadas 0ms
+ ✓ tests/parser.test.js > analisar > RF17: ignora espaços antes, depois e entre as palavras 0ms
+ ✓ tests/parser.test.js > analisar > RF17: exemplo do PROJETO.md 0ms
+ ✓ tests/parser.test.js > analisar > RF17: tabulação também separa palavras 0ms
+ ✓ tests/parser.test.js > analisar > RF18: linha vazia ou só espaços ("") não tem comando 0ms
+ ✓ tests/parser.test.js > analisar > RF18: linha vazia ou só espaços ("   ") não tem comando 0ms
+ ✓ tests/parser.test.js > analisar > RF18: linha vazia ou só espaços ("\t") não tem comando 0ms
+ ✓ tests/parser.test.js > analisar > RF13: comando sem argumentos devolve lista vazia 0ms
+ ✓ tests/vfs.test.js > listar > RF04: omite ocultos, ordena em minúsculas e marca diretórios com / 4ms
+ ✓ tests/vfs.test.js > listar > RF05: inclui ocultos quando pedido, sem . e .. 0ms
+ ✓ tests/vfs.test.js > listar > RF04: diretório vazio devolve lista vazia 0ms
+ ✓ tests/vfs.test.js > listar > RF04: diretório só com ocultos parece vazio 0ms
+ ✓ tests/vfs.test.js > listar > RF27: lista outro diretório a partir do caminho resolvido 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve docs 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve /home/admin 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve /home/admin/.backup 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve ../admin/.backup 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve . 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve ./docs/. 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: resolve docs/.. 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: aceita barras duplas e final em docs/ 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: aceita barras duplas e final em docs//log.txt 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: aceita barras duplas e final em //home///admin// 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: / devolve a própria raiz 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF06: relativo a partir da raiz não gera barra dupla 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF07: .. a partir de /home/estagiario resulta em /home 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF07: .. a partir de / resulta em / 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF07: ../../.. a partir de /home resulta em / 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: diretórios > RF07: /../../home a partir de /home/estagiario resulta em /home 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente nada falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente /nada falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente docs/nada falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente nada/.. falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho inexistente ... falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: arquivo usado como diretório em LEIA-ME.txt/ falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: arquivo usado como diretório em LEIA-ME.txt/. falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: arquivo usado como diretório em LEIA-ME.txt/.. falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: arquivo usado como diretório em LEIA-ME.txt/x falha 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF08: caminho de arquivo resolve, mas não é diretório 1ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF10: nome herdado do JavaScript (constructor) não é arquivo 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF10: nome herdado do JavaScript (toString) não é arquivo 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: erros > RF10: nome herdado do JavaScript (__proto__) não é arquivo 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF09: encontra o conteúdo de LEIA-ME.txt 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF09: encontra o conteúdo de .segredo.txt 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF09: encontra o conteúdo de /home/admin/bilhete.txt 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF28: ignora maiúsculas e devolve os nomes reais 0ms
+ ✓ tests/vfs.test.js > resolverCaminho: arquivos e maiúsculas > RF06: não altera a árvore 0ms
+ ✓ tests/commands.test.js > COMANDOS > RF02: tem os 6 comandos de terminal, cada um com descrição 4ms
+ ✓ tests/commands.test.js > pwd > RF03: mostra o diretório atual 0ms
+ ✓ tests/commands.test.js > pwd > RF29: ignora argumentos a mais 0ms
+ ✓ tests/commands.test.js > ls > RF04: lista os não ocultos, ordenados, com / nos diretórios 1ms
+ ✓ tests/commands.test.js > ls > RF05: ls -a inclui os ocultos, sem . e .. 0ms
+ ✓ tests/commands.test.js > ls > RF31: ls -la vale como ls -a 0ms
+ ✓ tests/commands.test.js > ls > RF31: ls -al vale como ls -a 0ms
+ ✓ tests/commands.test.js > ls > RF31: ls -A vale como ls -a 0ms
+ ✓ tests/commands.test.js > ls > RF31: ls -LA vale como ls -a 0ms
+ ✓ tests/commands.test.js > ls > RF31: outras opções são ignoradas sem erro 0ms
+ ✓ tests/commands.test.js > ls > RF27: lista outro diretório sem mudar o diretório atual 0ms
+ ✓ tests/commands.test.js > ls > RF27: -a antes ou depois do caminho 0ms
+ ✓ tests/commands.test.js > ls > RF27: diretório inexistente mostra erro 0ms
+ ✓ tests/commands.test.js > ls > RF30: caminho de arquivo mostra o nome real do arquivo 0ms
+ ✓ tests/commands.test.js > ls > RF29: usa só o primeiro caminho e ignora os extras 0ms
+ ✓ tests/commands.test.js > ls > RF28: ls aceita maiúsculas diferentes das reais 0ms
+ ✓ tests/commands.test.js > cd > RF06: entra em diretório relativo, absoluto e oculto 0ms
+ ✓ tests/commands.test.js > cd > RF06: cd com sucesso não mostra nada 0ms
+ ✓ tests/commands.test.js > cd > RF07: em /home/estagiario, cd .. vai para /home sem erro 0ms
+ ✓ tests/commands.test.js > cd > RF07: em /, cd .. vai para / sem erro 0ms
+ ✓ tests/commands.test.js > cd > RF07: em /home, cd ../../.. vai para / sem erro 0ms
+ ✓ tests/commands.test.js > cd > RF08: diretório inexistente mostra erro e mantém o diretório 0ms
+ ✓ tests/commands.test.js > cd > RF08: arquivo mostra erro e mantém o diretório 0ms
+ ✓ tests/commands.test.js > cd > RF25: cd sem argumento volta ao diretório inicial da fase 0ms
+ ✓ tests/commands.test.js > cd > RF25: o diretório inicial é o da fase atual, não o da primeira 0ms
+ ✓ tests/commands.test.js > cd > RF28: cd DOCS guarda o nome real 0ms
+ ✓ tests/commands.test.js > cd > RF29: ignora argumentos a mais 0ms
+ ✓ tests/commands.test.js > cd > RF06: cd muda só o diretório; o resto do estado continua igual 0ms
+ ✓ tests/commands.test.js > cat > RF09: cat LEIA-ME.txt mostra o conteúdo 0ms
+ ✓ tests/commands.test.js > cat > RF09: cat .segredo.txt mostra o conteúdo 0ms
+ ✓ tests/commands.test.js > cat > RF09: cat /home/admin/bilhete.txt mostra o conteúdo 0ms
+ ✓ tests/commands.test.js > cat > RF09: arquivo com várias linhas vira várias linhas de saída 0ms
+ ✓ tests/commands.test.js > cat > RF10: arquivo inexistente mostra erro 0ms
+ ✓ tests/commands.test.js > cat > RF10: diretório mostra erro e não muda o estado 0ms
+ ✓ tests/commands.test.js > cat > RF13: cat sem argumento mostra o uso 0ms
+ ✓ tests/commands.test.js > cat > RF28: cat leia-me.txt encontra LEIA-ME.txt 0ms
+ ✓ tests/commands.test.js > cat > RF29: cat com dois arquivos mostra só o primeiro 0ms
+ ✓ tests/commands.test.js > grep > RF11: mostra as linhas com o trecho, na ordem, sem diferenciar maiúsculas 0ms
+ ✓ tests/commands.test.js > grep > RF11: a palavra pode ser parte de outra palavra 0ms
+ ✓ tests/commands.test.js > grep > RF12: arquivo inexistente mostra erro 0ms
+ ✓ tests/commands.test.js > grep > RF12: diretório mostra erro 0ms
+ ✓ tests/commands.test.js > grep > RF13: grep com argumentos [] mostra o uso 0ms
+ ✓ tests/commands.test.js > grep > RF13: grep com argumentos ["senha"] mostra o uso 0ms
+ ✓ tests/commands.test.js > grep > RF26: nenhuma linha encontrada 0ms
+ ✓ tests/commands.test.js > grep > RF29: ignora argumentos depois do arquivo 0ms
+ ✓ tests/commands.test.js > clear > RF14: devolve limpar: true e mantém diretório e fase 0ms
+ ✓ tests/commands.test.js > clear > RF14: os outros comandos devolvem limpar: false 0ms
+ ✓ tests/commands.test.js > fases e imutabilidade > RF21: os comandos usam o sistema de arquivos da fase atual 0ms
+ ✓ tests/commands.test.js > fases e imutabilidade > RF06: nenhum comando altera o estado recebido nem as fases 1ms
+ ✓ tests/game.test.js > criarJogo e prompt > RF01: mostra a abertura da primeira fase e o prompt inicial 3ms
+ ✓ tests/game.test.js > criarJogo e prompt > RF01: começa na fase 0, no diretório inicial, sem vitória 1ms
+ ✓ tests/game.test.js > criarJogo e prompt > RF06: o prompt acompanha o diretório atual 1ms
+ ✓ tests/game.test.js > TODOS_COMANDOS e help > RF02: TODOS_COMANDOS tem os 9 comandos no formato de COMANDOS 2ms
+ ✓ tests/game.test.js > TODOS_COMANDOS e help > RF02: help lista os 9 comandos no formato <comando> - <descrição> 1ms
+ ✓ tests/game.test.js > executar: linha digitada > RF18: linha vazia ("") não mostra nada e não muda o estado 0ms
+ ✓ tests/game.test.js > executar: linha digitada > RF18: linha vazia ("   ") não mostra nada e não muda o estado 0ms
+ ✓ tests/game.test.js > executar: linha digitada > RF15: comando desconhecido sugere o help e não muda o estado 0ms
+ ✓ tests/game.test.js > executar: linha digitada > RF15: comando fora do escopo (rm) também é desconhecido 0ms
+ ✓ tests/game.test.js > executar: linha digitada > RF15: comando desconhecido em maiúsculas aparece em minúsculas na mensagem 0ms
+ ✓ tests/game.test.js > executar: linha digitada > RF15: nome herdado do JavaScript (constructor) não é comando 0ms
+ ✓ tests/game.test.js > executar: linha digitada > RF15: nome herdado do JavaScript (__proto__) não é comando 0ms
+ ✓ tests/game.test.js > executar: linha digitada > RF16: LS e Pwd dão as mesmas saídas de ls e pwd 0ms
+ ✓ tests/game.test.js > executar: linha digitada > RF17: espaços extras são ignorados 0ms
+ ✓ tests/game.test.js > executar: linha digitada > RF14: clear devolve limpar: true e mantém diretório e fase 0ms
+ ✓ tests/game.test.js > hint > RF19: mostra a dica da fase atual 0ms
+ ✓ tests/game.test.js > hint > RF19: na fase 2 a dica muda 0ms
+ ✓ tests/game.test.js > unlock > RF13: unlock sem senha mostra o uso e não muda o estado 0ms
+ ✓ tests/game.test.js > unlock > RF20: aceita "unlock CapiVara" 0ms
+ ✓ tests/game.test.js > unlock > RF20: aceita "unlock    capivara   " 0ms
+ ✓ tests/game.test.js > unlock > RF20: aceita "UNLOCK CAPIVARA" 0ms
+ ✓ tests/game.test.js > unlock > RF20: senha com espaço no meio é recusada 0ms
+ ✓ tests/game.test.js > unlock > RF21: senha correta mostra a mensagem, a abertura e carrega a fase 2 0ms
+ ✓ tests/game.test.js > unlock > RF25: depois de passar de fase, cd sem argumento vai para o início da nova fase 0ms
+ ✓ tests/game.test.js > unlock > RF22: senha errada 10 vezes continua na fase 1, e depois a certa funciona 0ms
+ ✓ tests/game.test.js > unlock > RF23: senha correta da última fase mostra a vitória 0ms
+ ✓ tests/game.test.js > unlock > RF23: jogo de uma fase só termina no primeiro unlock correto 0ms
+ ✓ tests/game.test.js > textos de várias linhas > RF32: a abertura do início do jogo sai em linhas separadas 0ms
+ ✓ tests/game.test.js > textos de várias linhas > RF32: a abertura da nova fase sai em linhas separadas 0ms
+ ✓ tests/game.test.js > textos de várias linhas > RF32: a dica sai em linhas separadas 0ms
+ ✓ tests/game.test.js > depois da vitória (D-ARQ-7) > RF23: os comandos de terminal continuam funcionando na última fase 0ms
+ ✓ tests/game.test.js > depois da vitória (D-ARQ-7) > RF23: "unlock tatu" depois da vitória repete a mensagem de vitória 0ms
+ ✓ tests/game.test.js > depois da vitória (D-ARQ-7) > RF23: "unlock errada" depois da vitória repete a mensagem de vitória 0ms
+ ✓ tests/game.test.js > depois da vitória (D-ARQ-7) > RF23: "unlock" depois da vitória repete a mensagem de vitória 0ms
+ ✓ tests/game.test.js > ponta a ponta > RF01-RF23: joga FT1 → FT2 → vitória só com executar() 1ms
+ ✓ tests/game.test.js > imutabilidade > RF06: nenhuma linha altera o estado recebido nem as fases 2ms
+ ✓ tests/levels.test.js > estrutura das fases > RF01: existem 3 fases, cada uma com nome, abertura, senha e dica 5ms
+ ✓ tests/levels.test.js > estrutura das fases > RF01: o diretório inicial da fase Login existe e é um diretório 0ms
+ ✓ tests/levels.test.js > estrutura das fases > RF01: o diretório inicial da fase Rastros existe e é um diretório 0ms
+ ✓ tests/levels.test.js > estrutura das fases > RF01: o diretório inicial da fase Root existe e é um diretório 1ms
+ ✓ tests/levels.test.js > estrutura das fases > RF19: a dica da fase Login não entrega a senha 0ms
+ ✓ tests/levels.test.js > estrutura das fases > RF19: a dica da fase Rastros não entrega a senha 0ms
+ ✓ tests/levels.test.js > estrutura das fases > RF19: a dica da fase Root não entrega a senha 0ms
+ ✓ tests/levels.test.js > estrutura das fases > RF20: senhas são uma palavra só, sem espaço e sem acento, e todas diferentes 0ms
+ ✓ tests/levels.test.js > estrutura das fases > RF17: na fase Login, nenhum nome de arquivo ou pasta tem espaço (o parser não conseguiria digitá-lo) 1ms
+ ✓ tests/levels.test.js > estrutura das fases > RF17: na fase Rastros, nenhum nome de arquivo ou pasta tem espaço (o parser não conseguiria digitá-lo) 0ms
+ ✓ tests/levels.test.js > estrutura das fases > RF17: na fase Root, nenhum nome de arquivo ou pasta tem espaço (o parser não conseguiria digitá-lo) 0ms
+ ✓ tests/levels.test.js > estrutura das fases > RF09: na fase Login, todo nó é diretório com filhos ou arquivo com texto 0ms
+ ✓ tests/levels.test.js > estrutura das fases > RF09: na fase Rastros, todo nó é diretório com filhos ou arquivo com texto 0ms
+ ✓ tests/levels.test.js > estrutura das fases > RF09: na fase Root, todo nó é diretório com filhos ou arquivo com texto 0ms
+ ✓ tests/levels.test.js > fase 1 — Login > RF01: o jogo começa na fase Login, em /home/estagiario 0ms
+ ✓ tests/levels.test.js > fase 1 — Login > RF09: o LEIA-ME indica a pasta do bilhete 0ms
+ ✓ tests/levels.test.js > fase 1 — Login > RF09: o bilhete em /home/admin contém a senha da fase, sem outra senha que confunda 0ms
+ ✓ tests/levels.test.js > fase 1 — Login > RF21: a solução da fase 1 leva à fase 2, em /home/admin 0ms
+ ✓ tests/levels.test.js > fase 2 — Rastros > RF04/RF05: as anotações só aparecem com ls -a 0ms
+ ✓ tests/levels.test.js > fase 2 — Rastros > RF09: as anotações indicam o log e a palavra a procurar 0ms
+ ✓ tests/levels.test.js > fase 2 — Rastros > RF11: o log tem pelo menos 30 linhas, e só uma contém a palavra indicada, com a senha 0ms
+ ✓ tests/levels.test.js > fase 2 — Rastros > RF21: a solução da fase 2 leva à fase 3, em /root 0ms
+ ✓ tests/levels.test.js > fase 3 — Root > RF09: as instruções indicam as três pastas e a ordem dos fragmentos 0ms
+ ✓ tests/levels.test.js > fase 3 — Root > RF09: o 1º fragmento está num arquivo visível de /etc 1ms
+ ✓ tests/levels.test.js > fase 3 — Root > RF04/RF05: o 2º fragmento só aparece com ls -a 0ms
+ ✓ tests/levels.test.js > fase 3 — Root > RF11: o 3º fragmento está numa única linha de um log com pelo menos 30 linhas 0ms
+ ✓ tests/levels.test.js > fase 3 — Root > RF20: a senha final não aparece inteira em nenhum arquivo; é preciso juntar os fragmentos 0ms
+ ✓ tests/levels.test.js > fase 3 — Root > RF23: a solução da fase 3 termina o jogo com a mensagem de vitória 2ms
+ ✓ tests/levels.test.js > senhas fora de lugar > RF22: na fase 0, as senhas das outras fases são recusadas 0ms
+ ✓ tests/levels.test.js > senhas fora de lugar > RF22: na fase 1, as senhas das outras fases são recusadas 0ms
+ ✓ tests/levels.test.js > senhas fora de lugar > RF22: na fase 2, as senhas das outras fases são recusadas 0ms
+ ✓ tests/levels.test.js > senhas fora de lugar > RF22: os fragmentos separados não valem como senha 0ms
+ ✓ tests/levels.test.js > partida completa > RF01-RF23: a solução inteira, só com executar(), vai da fase 1 à vitória 1ms
+ ✓ tests/levels.test.js > partida completa > RF21: nenhum comando da solução dá erro 1ms
+
+ Test Files  5 passed (5)
+      Tests  167 passed (167)
+   Start at  10:27:46
+   Duration  317ms (import 39%, tests 24%, transform 23%, worker 12%, environment 1%)
+
