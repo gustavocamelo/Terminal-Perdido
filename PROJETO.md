@@ -129,7 +129,7 @@ COMANDOS: { [nome: string]: { executar: Comando, descricao: string, uso: string 
 
 ```js
 criarJogo(fases: Fase[]) → { estado: Estado, saida: string[] }
-// estado na fase 0, no diretório inicial dela; saida = [fases[0].abertura]   (RF01)
+// estado na fase 0, no diretório inicial dela; saida = fases[0].abertura.split("\n")   (RF01, RF32)
 
 executar(estado: Estado, linha: string) → Resultado
 // usa analisar(); linha vazia → { saida: [], novoEstado: estado, limpar: false } (RF18)
@@ -142,7 +142,7 @@ TODOS_COMANDOS                          // { ...COMANDOS, help, hint, unlock }, 
 ```
 
 - **`help`:** lista os 9 comandos de `TODOS_COMANDOS`, um por linha, no formato `<nome> - <descricao>` (RF02).
-- **`hint`:** devolve `faseAtual(estado).dica` (RF19).
+- **`hint`:** devolve `faseAtual(estado).dica`, dividida em linhas como a abertura (RF19, RF32).
 - **`unlock`:** compara `args.join(" ").trim().toLowerCase()` com a senha da fase em minúsculas (RF20). Errada → `MSG.senhaIncorreta` (RF22). Certa e não é a última → `MSG.senhaCorreta(n)` + abertura da nova fase, `indiceFase + 1` e `diretorio` = diretório inicial da nova fase (RF21). Certa na última → `MSG.vitoria` e `venceu: true` (RF23).
 - **Depende de:** `parser.js`, `commands.js`, `mensagens.js`. **RFs:** RF01, RF02, RF15, RF18–RF23.
 
@@ -288,7 +288,7 @@ Os passos 4 e 5 podem ser feitos em paralelo por pessoas diferentes, porque depe
 - **D-ARQ-4. Textos centralizados em `mensagens.js`.** Os testes comparam com `MSG`, então trocar um texto (pendência A8) não quebra os testes.
 - **D-ARQ-5. `help`, `hint` e `unlock` ficam em `game.js`.** `help` precisa conhecer os 9 comandos, e `hint`/`unlock` precisam das fases. Se ficassem em `commands.js`, ele teria que importar `game.js`, que já importa `commands.js` (import circular). Solução: `commands.js` tem só os 6 comandos de terminal, e `game.js` monta `TODOS_COMANDOS = { ...COMANDOS, help, hint, unlock }`. Problema encontrado na própria revisão da IA: a primeira redação desta seção colocava `help` em `commands.js` e se contradizia.
 - **D-ARQ-6. Sem jsdom.** RF14 e RF24 têm a lógica testada no Node (`limpar` e `historico.js`) e as teclas testadas manualmente. Economiza uma dependência e configuração.
-- **D-ARQ-7 (proposta pela IA, confirmada pela equipe).** Depois da vitória, os comandos de terminal continuam funcionando na última fase e `unlock` responde `MSG.vitoria` de novo. O escopo não definiu esse comportamento (A4 só decidiu que não existe "reiniciar").
+- **D-ARQ-7 (proposta pela IA, confirmada pela equipe).** Depois da vitória, os comandos de terminal continuam funcionando na última fase e `unlock` responde `MSG.vitoria` de novo, com qualquer senha ou sem senha (A16). O escopo não definiu esse comportamento (A4 só decidiu que não existe "reiniciar").
 
 ## Histórico de mudanças
 
@@ -298,3 +298,4 @@ Os passos 4 e 5 podem ser feitos em paralelo por pessoas diferentes, porque depe
 | v1.1 | 2026-12-15 | Equipe confirma JS básico, campo `limpar` e D-ARQ-7; projeto npm criado com `--save-exact` (Vite 8.4.4, Vitest 5.1.2) e script `test` com `--passWithNoTests` | R03 |
 | v1.2 | 2026-12-16 | Regra do `ls` com arquivo em `commands.js` (RF30, decisão A11 da equipe) | R04 |
 | v1.3 | 2026-12-16 | `ls -la` e `ls -A` valem como `ls -a` (RF31, A12 e A14); descrições do `help` continuam em `commands.js` até a revisão dos textos (A13) | R05 |
+| v1.4 | 2026-12-16 | Abertura e dica divididas em linhas por `game.js` (RF32, A15); D-ARQ-7 vale para qualquer `unlock` (A16) | R06 |
