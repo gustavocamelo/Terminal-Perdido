@@ -64,9 +64,9 @@ function unlock(estado, args) {
 
 export const TODOS_COMANDOS = {
   ...COMANDOS,
-  help: { executar: help, descricao: "mostra esta lista de comandos", uso: null },
-  hint: { executar: hint, descricao: "mostra uma dica da fase atual", uso: null },
-  unlock: { executar: unlock, descricao: "tenta a senha para passar de fase", uso: "<senha>" },
+  help: { executar: help, descricao: MSG.descricao.help, uso: null },
+  hint: { executar: hint, descricao: MSG.descricao.hint, uso: null },
+  unlock: { executar: unlock, descricao: MSG.descricao.unlock, uso: "<senha>" },
 };
 
 export function executar(estado, linha) {

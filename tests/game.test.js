@@ -39,6 +39,13 @@ describe("criarJogo e prompt", () => {
 });
 
 describe("TODOS_COMANDOS e help", () => {
+  it("RF02: as descrições do help vêm de MSG.descricao, uma para cada comando (A13)", () => {
+    expect(Object.keys(MSG.descricao).sort()).toEqual(Object.keys(TODOS_COMANDOS).sort());
+    for (const [nome, comando] of Object.entries(TODOS_COMANDOS)) {
+      expect(comando.descricao).toBe(MSG.descricao[nome]);
+    }
+  });
+
   it("RF02: TODOS_COMANDOS tem os 9 comandos no formato de COMANDOS", () => {
     expect(Object.keys(TODOS_COMANDOS)).toHaveLength(9);
     for (const comando of Object.values(TODOS_COMANDOS)) {

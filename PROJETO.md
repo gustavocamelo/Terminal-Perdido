@@ -69,6 +69,7 @@ MSG.senhaIncorreta              // "unlock: senha incorreta"
 MSG.senhaCorreta(n)             // "Senha correta! Indo para a fase 2."
 MSG.vitoria                     // "Parabéns! Você escapou do servidor."
 MSG.prompt(dir)                 // "estagiario@servidor:/home/estagiario$"
+MSG.descricao.ls                // "lista os arquivos (use -a para ver os ocultos)"; uma por comando, usada pelo help (A13)
 ```
 
 - **Depende de:** nada. **RFs:** todos que exibem texto.
@@ -299,3 +300,4 @@ Os passos 4 e 5 podem ser feitos em paralelo por pessoas diferentes, porque depe
 | v1.2 | 2026-12-16 | Regra do `ls` com arquivo em `commands.js` (RF30, decisão A11 da equipe) | R04 |
 | v1.3 | 2026-12-16 | `ls -la` e `ls -A` valem como `ls -a` (RF31, A12 e A14); descrições do `help` continuam em `commands.js` até a revisão dos textos (A13) | R05 |
 | v1.4 | 2026-12-16 | Abertura e dica divididas em linhas por `game.js` (RF32, A15); D-ARQ-7 vale para qualquer `unlock` (A16) | R06 |
+| v1.5 | 2026-12-17 | Descrições do `help` movidas para `MSG.descricao`; `COMANDOS` e `TODOS_COMANDOS` mantêm o campo `descricao`, agora lido de `MSG` (A13). `levels.js` e a interface (4D e 4E) seguem o contrato sem mudanças | R07, R08 |

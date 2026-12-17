@@ -1,6 +1,6 @@
-# Terminal Perdido: requisitos funcionais (v3.3)
+# Terminal Perdido: requisitos funcionais (v3.4)
 
-Etapa 2 do T3. A v1 foi gerada pela IA com o Prompt 2A e criticada pela própria IA com o Prompt 2B, no papel de professor avaliador (registro R02). Linhas marcadas com **(alterado)** ou **(novo)** mudaram da v1 para a v2. Na v3, a equipe respondeu às ambiguidades A1 a A10 (seguindo a recomendação da IA): RF21 e RF24 foram ajustados e RF25 a RF29 foram acrescentados. **A partir da v3, os IDs estão congelados.** Na v3.1 (Etapa 4B), a equipe decidiu a ambiguidade A11 e acrescentou o RF30, sem alterar os IDs existentes. Na v3.2 (revisão da Etapa 4B), decidiu A12 e A14 (RF31) e A13. Na v3.3 (revisão da Etapa 4C), decidiu A15 (RF32), A16 e A17.
+Etapa 2 do T3. A v1 foi gerada pela IA com o Prompt 2A e criticada pela própria IA com o Prompt 2B, no papel de professor avaliador (registro R02). Linhas marcadas com **(alterado)** ou **(novo)** mudaram da v1 para a v2. Na v3, a equipe respondeu às ambiguidades A1 a A10 (seguindo a recomendação da IA): RF21 e RF24 foram ajustados e RF25 a RF29 foram acrescentados. **A partir da v3, os IDs estão congelados.** Na v3.1 (Etapa 4B), a equipe decidiu a ambiguidade A11 e acrescentou o RF30, sem alterar os IDs existentes. Na v3.2 (revisão da Etapa 4B), decidiu A12 e A14 (RF31) e A13. Na v3.3 (revisão da Etapa 4C), decidiu A15 (RF32), A16 e A17. Na v3.4 (etapas 4D e 4E), a A13 foi concluída e as ambiguidades A18 a A22 foram registradas, à espera da decisão da equipe; nenhum RF mudou.
 
 ## Crítica da v1 (Prompt 2B)
 
@@ -126,8 +126,13 @@ A equipe seguiu a recomendação da IA em todas as respostas.
 | A10 | Ao passar de fase, aparece a abertura da nova fase? | Sim. | RF21 |
 | A11 | O que faz `ls` com o caminho de um arquivo? (encontrada na revisão da Etapa 4A, registro R04) | Mostra o nome real do arquivo, como no Linux. | RF30 |
 | A12 | `ls -la` (forma comum em tutoriais) mostra os ocultos? (encontrada na Etapa 4B, registro R05) | Sim: qualquer opção com `-` que contenha `a` vale como `-a`; as outras são ignoradas. | RF31 |
-| A13 | As descrições do `help` ficam em `commands.js` (contrato) ou em `mensagens.js` (convenção)? (Etapa 4B, R05) | Por enquanto em `commands.js`; serão movidas para `MSG` na revisão dos textos (A8). | PROJETO.md |
+| A13 | As descrições do `help` ficam em `commands.js` (contrato) ou em `mensagens.js` (convenção)? (Etapa 4B, R05) | Movidas para `MSG.descricao` (v1.5 do PROJETO.md), para a revisão dos textos (A8) ser feita num lugar só. Saída do `help` idêntica. | PROJETO.md |
 | A14 | `LS -LA` com Caps Lock ligado mostra os ocultos? (encontrada ao experimentar a Etapa 4B, R05) | Sim: a letra `a` da opção vale maiúscula ou minúscula, coerente com o `-A` do Linux. | RF31 |
 | A15 | Abertura e dica com várias linhas aparecem separadas? (Etapa 4C, R06) | Sim: `game.js` divide por `\n`, como o `cat`, e a saída continua sendo uma lista de linhas. | RF32 |
 | A16 | Depois da vitória, `unlock` com senha errada ou sem senha faz o quê? (Etapa 4C, R06) | Repete a mensagem de vitória, como qualquer `unlock` depois de vencer. | PROJETO.md (D-ARQ-7) |
 | A17 | Comando desconhecido digitado em maiúsculas aparece como na mensagem? (Etapa 4C, R06) | Em minúsculas (`ABC` → `abc: comando não encontrado...`), porque o parser converte o nome antes. Impacto baixo; mantido. | RF15 |
+| A18 | A fase 1 é fácil demais (senha e comando escritos no bilhete)? (Etapa 4D, R07) | **Pendente.** Recomendação da IA: manter, porque é o tutorial para calouros (D7). | `src/levels.js` |
+| A19 | `unlock liber da de` deveria valer na fase 3? (Etapa 4D, R07) | **Pendente.** Recomendação da IA: não; segue o RF20 e as instruções dizem "sem espaços". | RF20 |
+| A20 | `/home/admin` reaparece nas fases 2 e 3 com outros arquivos; isso confunde? (Etapa 4D, R07) | **Pendente.** Recomendação da IA: manter; a abertura de cada fase avisa a mudança. | `src/levels.js` |
+| A21 | O histórico guarda a linha como foi digitada e repete comandos iguais? (Etapa 4E, R08) | **Pendente.** Recomendação da IA: sim, como no bash sem configuração. | RF24 |
+| A22 | Publicar no GitHub Pages? O build atual usa caminhos absolutos (`/assets/`), que quebram num subcaminho. (Etapa 4E, R08) | **Pendente.** Se sim, o script `build` vira `vite build --base=./`. | `package.json` |

@@ -97,14 +97,10 @@ function clear(estado) {
 }
 
 export const COMANDOS = {
-  ls: { executar: ls, descricao: "lista os arquivos (use -a para ver os ocultos)", uso: null },
-  cd: { executar: cd, descricao: "entra em um diretório", uso: null },
-  pwd: { executar: pwd, descricao: "mostra o diretório atual", uso: null },
-  cat: { executar: cat, descricao: "mostra o conteúdo de um arquivo", uso: "<arquivo>" },
-  grep: {
-    executar: grep,
-    descricao: "procura uma palavra dentro de um arquivo",
-    uso: "<palavra> <arquivo>",
-  },
-  clear: { executar: clear, descricao: "limpa a tela", uso: null },
+  ls: { executar: ls, descricao: MSG.descricao.ls, uso: null },
+  cd: { executar: cd, descricao: MSG.descricao.cd, uso: null },
+  pwd: { executar: pwd, descricao: MSG.descricao.pwd, uso: null },
+  cat: { executar: cat, descricao: MSG.descricao.cat, uso: "<arquivo>" },
+  grep: { executar: grep, descricao: MSG.descricao.grep, uso: "<palavra> <arquivo>" },
+  clear: { executar: clear, descricao: MSG.descricao.clear, uso: null },
 };

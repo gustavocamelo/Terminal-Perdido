@@ -12,4 +12,16 @@ export const MSG = {
   senhaCorreta: (n) => `Senha correta! Indo para a fase ${n}.`,
   vitoria: "Parabéns! Você escapou do servidor.",
   prompt: (dir) => `estagiario@servidor:${dir}$`,
+  // Descrições mostradas pelo help, uma por comando (A13: estavam em commands.js e game.js).
+  descricao: {
+    ls: "lista os arquivos (use -a para ver os ocultos)",
+    cd: "entra em um diretório",
+    pwd: "mostra o diretório atual",
+    cat: "mostra o conteúdo de um arquivo",
+    grep: "procura uma palavra dentro de um arquivo",
+    clear: "limpa a tela",
+    help: "mostra esta lista de comandos",
+    hint: "mostra uma dica da fase atual",
+    unlock: "tenta a senha para passar de fase",
+  },
 };
